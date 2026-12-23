@@ -1,55 +1,60 @@
-# Diablo-advance-gba
+# Diablo Advance
 
-Shoulder-view Game Boy Advance project · 0.8.0 · R78
+**Hell in 3D fits in your pocket.** An unofficial shoulder-view fan port of Diablo for the Game Boy Advance, developed by **Bangoo**.
 
-The target is a 32 MiB ROM with SHA-256
-`07fbc5dc5b4282ec693f0db71909eb6521dd61c90cabf5fec802224cb282ff6a`.
-The repository contains development sources and tests. It does not contain a ROM, an MPQ, a bundled game image, or a ready-to-use set of extracted game assets.
+[Watch the trailer](https://youtu.be/zQKl2uAPoUY) · [Get the ROM builder](https://drive.google.com/file/d/1Do6U4eopNJ2uLenQJy4ZJIJ0D2_uCa-7/view?usp=drivesdk) · [Controls](#controls) · [Build notes](BUILDING.md) · [한국어](README.ko.md)
 
-## Build status
+[![Diablo Advance — Now in 3D on Game Boy Advance](https://img.youtube.com/vi/zQKl2uAPoUY/hqdefault.jpg)](https://youtu.be/zQKl2uAPoUY)
 
-A clean clone plus DIABDAT.MPQ can run the asset checks below. Building R78 currently also requires a private QR75.gba. The native asset pipeline and historical patches are still being reconstructed. The builder fails on a mismatched input or output instead of exporting an unverified ROM.
+Walk through Tristram, turn the camera toward the cathedral and descend through 16 dungeon levels. The camera follows your hero from behind. Use the shoulder buttons to look around a corner or line up your next shot.
 
-## Check your own DIABDAT.MPQ
+This is **Diablo Advance 0.8.0 (R82)**. For the classic isometric view, see [Diablo GBA](https://github.com/bangooh/diablo-gba).
 
-Use Python 3.9–3.12 with audioop, a C compiler and FFmpeg 7.1.1. Extract the MPQ from your installation before running these commands. Keep private inputs and outputs outside the checkout.
+## Choose a hero
 
-```sh
-cd builder
-python3 -m unittest -v
-python3 check_assets.py /path/to/DIABDAT.MPQ
-```
+| Hero | Class skill | Effect |
+| --- | --- | --- |
+| Warrior | Frenzy | Spend 30% mana to attack faster in melee for 15 seconds. |
+| Rogue | Arrow Barrage | Spend 30% mana to fire 10 arrows. Cast again immediately if you have enough mana. |
+| Sorcerer | Meditation | Recover about 0.67% of maximum mana per second while meditating. |
 
-| Edition | Bytes | Test coverage |
-| --- | ---: | --- |
-| Archive 1.0 | 517501242 | Full incremental R78 build |
-| GOG 1.09 | 517501282 | Manifest identification only. A real GOG file is still needed for end-to-end verification. |
+Play solo or explore together in link multiplayer. Each player controls their own camera. The host leads the party between floors.
 
-Both entries use exact SHA-256 values from the [original port build guide](https://github.com/bangooh/diablo-gba/blob/main/docs/BUILDING.md). The known difference in the logo video is outside the files read by this incremental builder.
+## Build and play
 
-## Export native build inputs without a ROM
+1. [Download the offline builder for Windows x64 and macOS](https://drive.google.com/file/d/1Do6U4eopNJ2uLenQJy4ZJIJ0D2_uCa-7/view?usp=drivesdk). Extract the entire ZIP. The Mac app supports Intel and Apple Silicon on macOS 11 or later.
+2. Run the builder and select an unmodified `DIABDAT.MPQ` from your copy of Diablo. Supported editions are original 1.0 (517,501,242 bytes) and GOG 1.09 (517,501,282 bytes). The builder checks the file contents.
+3. Choose a new `.gba` filename. Load the verified 32 MiB output in mGBA or on a compatible flash cartridge. Use **FLASH 128K** on EZ-FLASH Omega DE. Back up saves and start with a cold boot. Keep saves separate from the isometric port.
 
-With Pillow installed, run this command from the repository root. The output directory must be new and outside the repository.
+The builder works offline. It uses your MPQ to restore and verify an encrypted game image. It does not compile this repository. The fan tools are not commercially signed or notarized.
 
-```sh
-python3 recovery/export_assets.py /path/to/DIABDAT.MPQ /path/to/private/verified-assets
-```
+## Controls
 
-This regenerates 982 wall faces, terrain tables, 224 firebolt frames and 149 sound slots. It uses the renderer's color and lighting lookup tables. Each output bank is checked against the source manifest. The export still lacks the full actor, town, equipment, music and UI banks, among other inputs. Keep the generated files private.
+| Button | Action |
+| --- | --- |
+| D-pad | Move |
+| L / R | Rotate the camera left / right |
+| A | Attack or interact |
+| B | Close a panel |
+| SELECT | Open the quick slots |
+| START | Open the menu |
 
-## Build R78 with a private reference
+Attacks prioritize the enemy straight ahead, then enemies at 45° and 90° to either side. Auto Potion starts at 30% for both life and mana.
 
-Install GNU Arm Embedded binutils and follow [the builder guide](builder/README.md). From the builder directory run
+## What's new in 0.8.0
 
-```sh
-python3 build.py /path/to/DIABDAT.MPQ --base /path/to/QR75.gba -o /path/to/new/QR78.gba
-```
+- Other players scale with distance in town and in combat.
+- The Skeleton King uses a corrected palette. His guards keep the same size as ordinary dungeon skeletons. The tomb loader prepares the king’s first animation frames on entry.
+- Hit reactions use class and equipment poses in place of a brown flash.
 
-## Source layout
+## Source and testing
 
-- [builder](builder) converts terrain tables, firebolt frames and monster audio and assembles the R76–R78 changes.
-- [native](native) contains the earlier Sight engine, campaign logic, rendering and conversion tools. Generated headers, art and sound banks must be restored separately.
-- [history](history) preserves source snapshots and tests by revision. Historical scripts reference local files and toolchains. They are for review and reconstruction, and may write to fixed paths. Run them only in isolated working directories after reviewing the inputs.
-- [recovery](recovery) records the known build chain, checksums and reproducibility tests. Its archive index describes private inputs. Those archives are not distributed here.
+[Build notes](BUILDING.md) describe the engine, tools and earlier revisions. The [R82 update](builder/r82) requires a verified private R81 image and your MPQ. A clean checkout plus an MPQ cannot yet compile the full game. No ROM or MPQ is included in this repository.
 
-No release ROM is distributed. Third-party code retains its own notices.
+The macOS builder reproduced the R82 image byte for byte with the original 1.0 archive. The GOG path was checked against the recorded digest. Testing with a physical GOG file, the Windows GUI and a hardware link cable is still pending. The multiplayer trailer sequence uses two emulator sessions with scripted synchronization.
+
+## Credits
+
+GBA fan port by **Bangoo**. Special thanks to **DevilutionX** and **Team Mupung**.
+
+This independent fan project is unaffiliated with Blizzard Entertainment or Nintendo. Diablo and its original assets belong to their respective owners. Third-party code retains its own notices. Please use your own game files and keep generated ROMs private.
