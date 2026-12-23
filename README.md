@@ -1,6 +1,6 @@
 # Diablo-advance-gba
 
-Quarter-view Game Boy Advance project · 0.8.0 · R78
+Shoulder-view Game Boy Advance project · 0.8.0 · R78
 
 The target is a 32 MiB ROM with SHA-256
 `07fbc5dc5b4282ec693f0db71909eb6521dd61c90cabf5fec802224cb282ff6a`.

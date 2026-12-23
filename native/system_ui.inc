@@ -1,4 +1,4 @@
-/* GBA port quick routes and layouts, adapted to the quarter-view mode 4 buffer. */
+/* GBA port quick routes and layouts, adapted to the shoulder-view mode 4 buffer. */
 static u8 quickSlots[4],activeQuickSlot;
 static u8 exploredMap[800]; /* EWRAM: rarely touched */
 static int spellPage,spellRow,menuCursor,questCursor,mapVisible,confirmAction;

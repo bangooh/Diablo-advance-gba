@@ -1,4 +1,4 @@
-"""Pack original procedural stonework for the quarter-view wall renderer."""
+"""Pack original procedural stonework for the shoulder-view wall renderer."""
 from functools import lru_cache
 from pathlib import Path
 import hashlib

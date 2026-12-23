@@ -1,4 +1,4 @@
-"""Build quarter-view town inputs from the port's native sector/MIN/SOL rules.
+"""Build shoulder-view town inputs from the port's native sector/MIN/SOL rules.
 Frontend compositing follows pack_front_screens.py; town grid pack_town.py.
 """
 from pathlib import Path
@@ -19,7 +19,7 @@ worldpal=arr((R/'assets.h').read_text(),'palette');uipal=arr((R/'system_art.h').
 def rgb(p):return [tuple(((v>>s)&31)*255//31 for s in (0,5,10)) for v in p]
 def quant(im,p):
  q=Image.new('P',(1,1));colors=rgb(p);q.putpalette([v for c in colors for v in c]+[0]*(768-3*len(p)));return im.convert('RGB').quantize(palette=q,dither=Image.Dither.NONE)
-header=['/* Source-derived town grid and quarter-view image bank. */'];blob=bytearray()
+header=['/* Source-derived town grid and shoulder-view image bank. */'];blob=bytearray()
 def add(b):
  while len(blob)%4:blob.append(0)
  off=len(blob);blob.extend(b);return off

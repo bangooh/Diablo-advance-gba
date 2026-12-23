@@ -39,7 +39,7 @@ for im in frames('front_screens')[15:]:
   canvas=im.copy()
   for x in [43,187]:
    patch=canvas[75:85,x:x+10];patch[cursor!=0]=cursor[cursor!=0]
-  # Version string identifies this distinct quarter-view build.
+  # Version string identifies this distinct shoulder-view build.
   delta=np.any(pal[canvas][:145]!=actual[:145],axis=2).sum();best=min(best,int(delta))
 assert best==0,best
 print('PASS native main menu: 34800 pixels match reference art/font/focus/palette')

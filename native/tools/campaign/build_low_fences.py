@@ -1,7 +1,7 @@
 """World-fixed thin stone walls from native SOL layout and CEL height cues.
 
 Source images provide material and height; the hidden sides and 48-unit
-thickness are a quarter-view reconstruction, not original 3D geometry.
+thickness are a shoulder-view reconstruction, not original 3D geometry.
 """
 def build(images,grid,selected,sol,lut,add,compress):
  cells={}

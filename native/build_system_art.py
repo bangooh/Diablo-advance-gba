@@ -1,4 +1,4 @@
-"""Pack the supplied GBA port's UI source art for the quarter-view bitmap renderer."""
+"""Pack the supplied GBA port's UI source art for the shoulder-view bitmap renderer."""
 import hashlib
 import json
 import re

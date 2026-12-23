@@ -17,7 +17,7 @@ static ROM_CODE int talkersProtected(int i){
   campaignQuests.state[q]<3&&campaignQuests.stage[q]<(q==2?7:3);
 }
 
-/* The quarter-view terrain has no transmission-room IDs. Build one shelf
+/* The shoulder-view terrain has no transmission-room IDs. Build one shelf
  * for Zhar on a continuous strip of floor in his room, never across a door.
  * Keep it even after his death so prop indices and saved spent bits agree. */
 static ROM_CODE void talkersProps(void){

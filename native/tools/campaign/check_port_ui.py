@@ -1,5 +1,5 @@
 """Compare emulator NPC pixels with the reference port's layout/font/palette.
-Reads reference assets independently of the quarter-view generated canvas.
+Reads reference assets independently of the shoulder-view generated canvas.
 """
 from pathlib import Path
 import re,sys

@@ -1,5 +1,5 @@
 /* GBA spell IDs, damage/cost rules and effect lifetimes, adapted to continuous
- * quarter-view coordinates. Source: reference/gba-all-spells. Simulation is
+ * shoulder-view coordinates. Source: reference/gba-all-spells. Simulation is
  * fixed at 20 Hz; rendering/admission never changes damage or lifetime. */
 #include "magic_defs.h"
 #define MAGIC_BOLTS 16

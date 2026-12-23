@@ -1,4 +1,4 @@
-# Quarter GBA · R78 incremental MPQ builder
+# Diablo Advance GBA · Shoulder-view · R78 incremental MPQ builder
 
 This source package builds the exact R78 test ROM from a private R75 base and a retail DIABDAT.MPQ. Both inputs are required. The historical R75 engine and most asset banks are still provided by the base ROM. This is an incremental build. It cannot bootstrap the game from the MPQ alone.
 
