@@ -2,7 +2,7 @@
 
 **주머니에 쏙 들어오는 3D 지옥.** Bangoo가 게임보이 어드밴스용으로 만든 비공식 숄더뷰 팬 포팅판입니다.
 
-[기념 영상](https://youtu.be/zQKl2uAPoUY) · [롬 생성기 다운로드](https://drive.google.com/file/d/1Do6U4eopNJ2uLenQJy4ZJIJ0D2_uCa-7/view?usp=drivesdk) · [English](README.md) · [빌드 문서](BUILDING.md)
+[기념 영상](https://youtu.be/zQKl2uAPoUY) · [English](README.md) · [빌드 문서](BUILDING.md)
 
 [![디아블로 어드밴스 기념 영상](https://img.youtube.com/vi/zQKl2uAPoUY/hqdefault.jpg)](https://youtu.be/zQKl2uAPoUY)
 
@@ -10,7 +10,7 @@
 
 ## 시작하기
 
-1. [0.8.0 생성기](https://drive.google.com/file/d/1Do6U4eopNJ2uLenQJy4ZJIJ0D2_uCa-7/view?usp=drivesdk)의 압축을 모두 풀고 Windows x64 실행 파일 또는 macOS 11 이상용 앱을 실행합니다. Mac은 Intel과 Apple Silicon을 지원합니다. 상용 인증서 서명이나 공증을 받지 않은 팬 제작 도구입니다.
+1. 0.8.0 생성기의 압축을 모두 풀고 Windows x64 실행 파일 또는 macOS 11 이상용 앱을 실행합니다. Mac은 Intel과 Apple Silicon을 지원합니다. 상용 인증서 서명이나 공증을 받지 않은 팬 제작 도구입니다.
 2. 직접 보유한 디아블로의 원본 `DIABDAT.MPQ`를 선택합니다. 1.0판(517,501,242바이트)과 GOG 1.09판(517,501,282바이트)을 지원하며 파일 내용도 검사합니다.
 3. 새 이름으로 32 MiB 롬을 생성합니다. mGBA 또는 호환 카트리지에서 실행하세요. EZ-FLASH Omega DE에서는 FLASH 128K를 선택하세요. 세이브를 백업하고 이전 버전의 상태 저장을 불러오지 말고 처음부터 부팅하세요. 기존 포팅판과 세이브를 분리하세요.
 

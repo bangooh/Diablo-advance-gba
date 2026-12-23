@@ -1,6 +1,6 @@
 # Build notes for Diablo Advance
 
-For the current version, see [R82 build and verification](builder/r82) or the [offline builder](README.md#build-and-play).
+The [R82 build](builder/r82) requires a verified R81 ROM and your own DIABDAT.MPQ. The repository does not include the R81 ROM or a complete source build for it.
 
 ## Historical R78 pipeline
 

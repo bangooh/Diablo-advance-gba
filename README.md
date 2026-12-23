@@ -2,7 +2,7 @@
 
 **Hell in 3D fits in your pocket.** An unofficial shoulder-view fan port of Diablo for the Game Boy Advance, developed by **Bangoo**.
 
-[Watch the trailer](https://youtu.be/zQKl2uAPoUY) · [Get the ROM builder](https://drive.google.com/file/d/1Do6U4eopNJ2uLenQJy4ZJIJ0D2_uCa-7/view?usp=drivesdk) · [Controls](#controls) · [Build notes](BUILDING.md) · [한국어](README.ko.md)
+[Watch the trailer](https://youtu.be/zQKl2uAPoUY) · [Controls](#controls) · [Build notes](BUILDING.md) · [한국어](README.ko.md)
 
 [![Diablo Advance — Now in 3D on Game Boy Advance](https://img.youtube.com/vi/zQKl2uAPoUY/hqdefault.jpg)](https://youtu.be/zQKl2uAPoUY)
 
@@ -22,7 +22,7 @@ Play solo or explore together in link multiplayer. Each player controls their ow
 
 ## Build and play
 
-1. [Download the offline builder for Windows x64 and macOS](https://drive.google.com/file/d/1Do6U4eopNJ2uLenQJy4ZJIJ0D2_uCa-7/view?usp=drivesdk). Extract the entire ZIP. The Mac app supports Intel and Apple Silicon on macOS 11 or later.
+1. Extract the offline builder ZIP and open the Windows x64 executable or macOS app. The Mac app supports Intel and Apple Silicon on macOS 11 or later.
 2. Run the builder and select an unmodified `DIABDAT.MPQ` from your copy of Diablo. Supported editions are original 1.0 (517,501,242 bytes) and GOG 1.09 (517,501,282 bytes). The builder checks the file contents.
 3. Choose a new `.gba` filename. Load the verified 32 MiB output in mGBA or on a compatible flash cartridge. Use **FLASH 128K** on EZ-FLASH Omega DE. Back up saves and start with a cold boot. Keep saves separate from the isometric port.
 
