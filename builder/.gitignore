@@ -30,3 +30,9 @@
 !/magic.s
 !/editions.py
 !/check_assets.py
+
+!/r82/
+!/r82/*.py
+!/r82/*.s
+!/r82/*.c
+!/r82/README.md
