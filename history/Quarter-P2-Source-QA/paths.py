@@ -1,0 +1,1 @@
+groups="Zombie/Zombie SkelAxe/SklAx FalSpear/Phall Scav/Scav SkelBow/SklBw Sneak/Sneak GoatMace/Goat Bat/Bat GoatBow/GoatB Acid/Acid SKing/SKing FatC/FatC Fat/Fat Magma/Magma Rhino/Rhino Thin/Thin Gargoyle/Gargo Mega/Mega Snake/Snake Succ/Scbs Mage/Mage Diablo/Diablo".split()

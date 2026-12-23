@@ -1,0 +1,8 @@
+#define TRAVEL_HELPERS_ONLY 1
+#include "travel_test.c"
+static unsigned hash(void){unsigned h=2166136261u,a=sym(S,"floorCache");for(int i=0;i<240*112;i++)h=(h^c->busRead8(c,a+i))*16777619;return h;}
+int main(int argc,char**argv){assert(argc==4);S=argv[2];mLogSetDefaultLogger(&logger);c=GBACoreCreate();assert(c->init(c));mCoreConfigInit(&c->config,"well-colors");c->setVideoBuffer(c,pixels,240);assert(c->loadROM(c,VFileOpen(argv[1],O_RDONLY)));c->reset(c);rendered(2);key(8);for(int i=0;i<4;i++)key(1);assert(!readv("campaignWaterQuestState"));int x=(63-8)*256+128,z=(87-73)*256+128;writev("px",x);writev("pz",z);writev("fx",x*256);writev("fz",z*256);writev("yaw",0);writev("floorCached",0);rendered(4);run(3);unsigned hashes[4];
+ for(unsigned state=0;state<4;state++){writev("campaignWaterQuestState",state);rendered(4);run(3);assert(readv("floorWaterQuestState")==state);hashes[state]=hash();screenshot(state,argv[3]);}
+ assert(hashes[0]==hashes[3]&&hashes[1]==hashes[2]&&hashes[0]!=hashes[1]);
+ unsigned lut=sym(S,"approvedWellLut");const unsigned stone[8]={129,120,153,160,160,160,155,65};for(int i=0;i<8;i++){assert(c->busRead8(c,lut+i)==stone[i]);assert(c->busRead8(c,lut+16+i)==stone[i]);}puts("PASS well stone palette exact; blue absent/complete, yellow available/active; automatic terrain cache invalidation");
+ writev("campaignWaterQuestState",2);writev("quickPage",5);writev("menuCursor",0);key(1);run(600);writev("campaignWaterQuestState",0);writev("quickPage",8);writev("confirmAction",3);key(1);run(100);assert(readv("campaignWaterQuestState")==2);puts("PASS water state Flash save/load");assert(!readv("campaignInflateFailures"));c->deinit(c);}

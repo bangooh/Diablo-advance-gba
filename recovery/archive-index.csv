@@ -1,0 +1,91 @@
+archive,sha256,source_files,binary_parts,entry_candidates
+archives/QR49RED6-Source-QA.zip,aa8b3f65ae5a155573949dba881bcc23f4bee302c9e94f53c22482db5e95469d,8,1,port/patch.py
+archives/QR51HQ-Source-QA.zip,3416fafae966bf1c25855828bc4fc28cd50e0cf286594eda4b77d5346d228ad6,17,0,build51.py
+archives/Quarter-0.8.1-Audio-QA.zip,0c540c085cabeb2c1a874a0749bc6fe855a99db865e067f632a5dac72512294a,14,0,build.py
+archives/Quarter-0.8.1-P0-QA.zip,c6ca5ac54cce4709257abaefb61a9dd4e85b7ca7709dff0f50212d6863b66d35,20,0,build.py
+archives/Quarter-0.8.1-P1-QA(1).zip,11bad1bc57fb446aad47c244765218533158685539918315bde48b31dbc926fe,47,0,suite/build.py
+archives/Quarter-0.8.1-P1-QA.zip,e4d6ccfd9afdef37ba1e1f8b6c4c9f6bfe03b944191396f61da11c16b19ba8df,15,0,
+archives/Quarter-Audio-R1-Patch.zip,9df4fd9c255f2c3723e233ce8bf3244819732e3969423afb40e9a969a395a130,5,0,build.py
+archives/Quarter-P1-R2-QA.zip,5cece00dbf31707a72eb36d845576f1a3edfb59c6770bb911cb8f03fb3cead68,43,0,perf/build.py
+archives/Quarter-P2-Source-QA.zip,9a30f3f3beb6d8dba714f055dc0e689f8a44c6fae9e369c93b5854d7387bc816,22,0,build.py rebuild.py prior/p0/build.py prior/perf/build.py prior/suite/build.py prior/v081/build.py
+archives/Quarter-P3-R2-Source-QA.zip,d815cf22a25e3f4fa2d1a80a4e3c7f567ed03eefea5598a4fadba84223e22066,25,0,build.py
+archives/Quarter-P3-Source-QA.zip,c28f15e68ec227d2b74c12794ce5b03f068132076dfb4e44dcc44aff11d1f859,26,0,build.py
+archives/Quarter-R10-Source-QA.zip,d83e2d64857f754e6532106f76028ca79da950262cd3568becbf5d45f4f9adc1,16,1,build.py build.sh
+archives/Quarter-R11-Source-QA.zip,b77b96cde476825fd13616669b7e12fe8456876df00e6786ace78f45a184ff65,22,1,build.sh build.py
+archives/Quarter-R12-Source-QA.zip,ab1d13ee59ec0e9e9ae0b655156b2e656c88ad62800a9dececef5e19298832bb,23,1,build.sh build.py
+archives/Quarter-R13-Source-QA.zip,0ce9b06ad3ad8db956a6a7d40eef971c2988966d710825464aefae41dc5adb74,22,1,build.sh build.py
+archives/Quarter-R14-Source-QA.zip,35e5c74958a389bcb985688495ced089d01ff3fd419f7208728ce4ffdcff0d6d,25,1,build.sh build.py
+archives/Quarter-R15-Source-QA.zip,94e1e945e90ab99ac90e5a75f801d1f78bc963edb7045c299e0b3e65549a5733,15,1,build.py
+archives/Quarter-R16-Source-QA.zip,195c825adffee590184ec0c44e0b36b2a435b08282348d49ec9fc98a3a5008cb,18,1,build.py build.sh
+archives/Quarter-R17-Source-QA.zip,b7afa60aed46fd4903ebfa1548b875bf60dfbc7fe4847a4370330b34d7ddbd43,15,0,r17/build.py
+archives/Quarter-R18-Source-QA.zip,e08daa1ea99f5c862f5b45f1bae77c2d863bcded1590294cd48347bffe001384,25,0,rebuild.sh patch.py
+archives/Quarter-R19-Source-QA.zip,93061ac0ebfcbbaa80fb5e70aed91691433961829c3f2a2e547a6e250b63d18a,18,1,rebuild.sh patch.py
+archives/Quarter-R20-Source-QA.zip,1e4c41d4f299b74c4a4ed4a5b9e644bfad8e61d805634a850c2ddf6a69e3d20e,16,0,
+archives/Quarter-R21-Source-QA.zip,9254bafe3acc2264591cc6a8fa7b5716035f0dee1059d3fa3918687cabc7d1cb,11,1,build.sh r21/build.py
+archives/Quarter-R22-Source-QA.zip,c1eba7f7e37dd9cc1c398218283c853a4712127accd35ed9c6150cd9586c4763,12,1,
+archives/Quarter-R23-Source-QA.zip,d78b054f4c928c50f7f2daae8088bb8575abedd3d2d8e5051e410916d5f0f163,11,1,r23/build.py
+archives/Quarter-R24-Source-QA.zip,08fbec6d52fe7537ea2c880dfb7c17b06befcd36463fdd9dca9b423b7d5ba7a3,34,0,r24/build.py
+archives/Quarter-R25-Source-QA.zip,c2b2f9a8d5f948fde50628090bec8a459937418d3e64f62b1590f53f8ed66ac9,51,0,r25/build.py
+archives/Quarter-R26-Source-QA.zip,91dd91c8c9c963fea55a7bb4b80b980343030cc8e0a642aa9c3c4b4fa8f53d76,68,0,r26/build.py
+archives/Quarter-R27-Source-QA.zip,39606f6a61366c760e2063675b05243439cbb443a092cfabbf69b25e7a5aeb4f,74,0,p27/build.py
+archives/Quarter-R28-Graphics-QA.zip,84112e799b88518b1db480ca7093310b9502c13b0c2703a6e08f2f41e82c2b32,27,0,build.py
+archives/Quarter-R29-Source-QA.zip,adb4136a18efbbcbdc5cfa755cccd1148839f16edd8fbb0dd577c7db84c0ed68,62,0,q29/build.py pack25/r25/build.py
+archives/Quarter-R3-Source-QA.zip,019e9e42820b3eba8ad90fc83012719e52590c0f008b25ebecae8c9395bbd073,30,0,build.py
+archives/Quarter-R30-Source-QA.zip,ff959dbce8aafe97247f757f7dbe86ecb6313c177a18bff878fd81b4aa2ced6e,97,0,build.py pack25/r25/build.py
+archives/Quarter-R31-Source-QA.zip,c1c7803bf33635455a833d606bfcda5e4be76ded09f75020f0ace38e23dcf1a6,71,1,r31/build.py pack25/r25/build.py
+archives/Quarter-R32-Test-QA.zip,c45f05e62437873e71adeb3fada28b079c3972963cf0ca2ba0a6acc79a82cff9,13,0,qa32/build.py
+archives/Quarter-R33-QA.zip,284dcf149d08ce83cb0a7be193aa1967ce250860dbd4ea3a2bdeee564da4bbee,5,1,build33.py
+archives/Quarter-R34-Source-QA.zip,6f4bb12c0b82db0e34a87b79d2379431f299696f70ca135045506f4f2eddab30,1,0,build34.py
+archives/Quarter-R35-Patch-QA.zip,f5f3a0b521c2283fca7652fdf01ce2ee7cadd81648c72ca9b009dc4fd6475511,13,1,r35/build.py r35/apply.py
+archives/Quarter-R36-AutoPotion-Patch-QA.zip,94090c3852126314a68e6a8f87a5999cddbc591f3bb37358a306fa80115b43c5,5,1,r36/apply.py r36/build.py
+archives/Quarter-R36-AutoPotion-Source-QA.zip,82d01efcf2826fc91dc91a77182e35c6ff47b06684242c25e8ec149dcc79a3f7,3,0,Quarter-R36-AutoPotion-source/apply.py
+archives/Quarter-R37-Source-QA.zip,ea5f1530ba4b2ca438ed479e5e16e4fcf84c6b70e780e5638ae69f3fe0b63eec,10,0,r37/build.py
+archives/Quarter-R38-Source-QA.zip,a14bb89b610006c3628d4a4e20b9d5aaa5fe1d572c8d0508b1e9b17dfdf6f3bf,8,0,r38/build.py
+archives/Quarter-R39-Source-QA.zip,facfe58427d00469380a5663f50f52930ffbacaf79b6a36b4194e40ee862f5b3,10,1,r39/build.py
+archives/Quarter-R4-Patch-QA.zip,a0acfec8c24388c4e787f51c52fe464407a8a3d11b16f69ffa98a3dc27a68523,9,0,build.py
+archives/Quarter-R4-Source-QA.zip,8eda040dfdb06c324ba59f69898e095a74607abc8e3c88488aa4433a23396ba4,16,0,build.py
+archives/Quarter-R40-Patch-QA.zip,95bc25fed8bf853171bb8058305ef3b76d4ebf723a3ca12b96cac443dfb9b576,14,2,r40/build.py
+archives/Quarter-R41-Patch-QA.zip,207d2bf746b3f3a6e83761638f4968b5df7625016cf18120710082ac4c350ee1,13,0,r41/build.py
+archives/Quarter-R42-Source-QA.zip,c56f18e154aff10b2b26dc7c901ed3bcf83075de29100594d8438a512b2690fa,24,0,r42/rebuild.sh r42/build.py
+archives/Quarter-R43-Patch-QA.zip,4b855ba726df01487d2f658406681dbb48a971556fe24b80b0de085db9d0ca91,7,0,r43/build.py
+archives/Quarter-R45-Patch-QA.zip,096def659693afb97dbe31519129dde56703c5268185e8d834a7e8dda4c8daad,29,0,r45/build.py
+archives/Quarter-R46-Patch-QA.zip,33d7c63cf0d65a799813110c84b6de8ee230b54f3704b2e004662cda3e431dc8,29,0,r46/build.py
+archives/Quarter-R47-Patch-QA.zip,900abcfd9833e7b59c36b03b63cee26865aaa7c566c002b61d2a423732886b9e,38,0,r47/build.py
+archives/Quarter-R48-Patch-QA.zip,3ff87eb592b5178a9db431d91c7f1f7a63ebd39d8528246fd925ff9ccabf5c3b,19,0,r48/build.py
+archives/Quarter-R5-Patch-QA.zip,72385926c0bf2c3b169378f9e6390ef96dc48abad1b44a9c2a4dadc941569dcd,11,0,build.py
+archives/Quarter-R5-Source-QA.zip,a7ef030c50a3c0e021bee84863a0ece8e4afcc77d76bf9b5a4b2de3a4a80dec4,16,0,trial/build.py
+archives/Quarter-R6-Patch-QA.zip,18c0b511624610c2f995b488bb6c60abe2d8e09fc80a988f93ce2fbcc85c93b8,4,0,build.py
+archives/Quarter-R6-Source-QA.zip,bd1c787a04220984cff31d56151cc77e8da7cfddb073baf152ff7f9699f8c06d,17,0,r6/build.py
+archives/Quarter-R7-Patch-QA.zip,b73e562cab87dca1876834237814b42f4d048360e2cebb0c929b0046bc85b90d,7,0,build.py
+archives/Quarter-R7-Source-QA.zip,42849de46f7ca3cc6d16e80db3c1022380aba00021f1526d4f33ae2773fdf679,19,0,build.py
+archives/Quarter-Voice-R2-Patch.zip,7009032d06ff317c1e4d565abc03b101a9c285fadfdb057141d997d6d820fcf7,8,0,
+archives/R50-Source-QA.zip,81e433d3fab4c3cfb0895c579c48a1596fb3a67d0df6b692313b036677350517,6,0,
+archives/R52-Source-QA.zip,d9b0f0ae9c78ef5e619ab02fad0654e0dc09169d7f60c973f84f840bd2b4fee7,13,0,r52/build.py
+archives/R53-Source-QA.zip,76ffb74b7ff604eb39f78d09fa6994060878b1290d4ee015728056e7449ac7bb,17,0,r53/build.py
+archives/R54-Source-QA.zip,6f1fb8d5b87f377c3541420c1c382e9ede01b3a0ccdcfac2e2b1d45b3946d814,14,0,pkg54/r54/build.py
+archives/R55-Source-QA.zip,728e8c329e3e67c9b89c4382da799cb5717f81432673fb942dc77680d34fad82,12,0,pkg55/r55/build.py
+archives/R56-Source-QA.zip,928071dc9b599d5503ab049cb698415467653e27773d119fe3162bc74daf996b,9,0,pkg56/r56/build.py
+archives/R57-Source-QA.zip,36d34c67caa5f6eb5cd4c1b1d4c1583f00376b48d01fcdc5ffce363ce3d5e52e,7,0,r57/build.py
+archives/R58-Skills-QA.zip,70d573c9f4fb8a4ce87422beecf56d1eb938885c7bf7cf221553e96811149041,3,1,r58/build.sh
+archives/R59-Skills-QA.zip,ced262ca854b530cc1076401f4a7e6ed6462864cb89e641b018b943291ad01df,5,0,r59/build.py
+archives/R60-Auto-QA.zip,8a1ff35f0ffca7e1bf0f4cfcd6f73f9280f0835fc39cece890cea31c99b1ac85,4,0,r60/build.py
+archives/R61-Move-QA.zip,e2d4176d05a82a3c861ec2b461f44b1d9f27c9b2ba8080debebc3e95c5b08dd0,4,0,r61/build.py
+archives/R62-Slot-QA.zip,212167b4cd4e30b1680206d3de80773a1d9c1f8d038a706e3c3f9326dbfd0afc,7,0,build.py
+archives/R63-Move-QA.zip,a21da34be861f14152d816f9f58b7da5a81a104a44a4193cbe66c82dfa7b0838,5,0,r63/build.py
+archives/R64-Title-QA.zip,eb2d92140013f8bbe766de63e73fb3b535bd673bd35b90764dcc232808cd548d,8,0,build.py
+archives/R65-Link-QA.zip,5490ab71a02ea170e87def94734316add07f0484457cc94892de5fb57b3ca7af,12,0,build.sh patch.py
+archives/R66-Town-QA.zip,7543e097124b81a7d48099ca4480a078d2474c92967dc2d18ff434a0209b8901,10,0,patch.py build.sh
+archives/R67-World-QA.zip,413c91e596a4ca793d0978e1a3a047ac9f8fb79529e5a78ee2269ae37306a9c0,10,0,patch.py build.sh
+archives/R67B-Gate-QA.zip,ecdff5aa005074c731b6da8afdb1ee81244d98907a5be024ba47396540a31ccd,7,0,patch.py build.sh
+archives/R68-Combat-QA.zip,c6f74f152efbbb9433c2b3cc1ceb24c58fa46eb259f68c423a7d42b96a161a04,12,0,build.sh patch.py
+archives/R69-Gear-QA.zip,7c90e255934d7fe62aefefed320a7de828cf74111dcb0004791d21cb296d5278,14,0,build.sh patch.py
+archives/R70-Motion-QA.zip,3efad84fda8277c822adbba152461b12cb5d642d292877a8b075bec737d6b1cc,16,0,build.sh patch.py
+archives/R71-Font-QA.zip,e528b8ef7221679712ab5db20164467078d4167bfa251d28bd8c1b6b4a9d97bd,8,0,build.py
+archives/R74-Source-QA.zip,fdab3fc36195a379c13e1380c12f8d1b7f9e8bb24e5f6ddb1df6837863116726,22,0,build.sh patch.py
+archives/R75-Source-QA.zip,644c971e454876105f85367390929e63a527747bca1dda636acf4a0dc7dd6a5a,19,0,optimize.py
+archives/R76-Source-QA.zip,f22160bf0171dfd026f3e670b2cff83ceb22eb523f5f82e420e91e152a848288,8,0,build76.py
+archives/R77-Source-QA.zip,5220056c6bcbc3e33b676e0ac1d3323ac4eeed385db324ee5ca6bca6fa8480d2,17,0,Quarter-MPQ/build.py Quarter-MPQ/build77.py
+archives/R78-Source-QA.zip,530ac28b728514aa1d7cf803137d062650d0b78322582e61d89d28a6029de26c,20,0,Quarter-MPQ/build.py Quarter-MPQ/build77.py Quarter-MPQ/build78.py
+archives/p3/Quarter-R3-Source-QA.zip,019e9e42820b3eba8ad90fc83012719e52590c0f008b25ebecae8c9395bbd073,30,0,build.py
+archives/p3/Quarter-R8-Source-QA.zip,f9450b9a6b6f36449969db096479f3bb95b2418f5d55b16103b478598371c898,2,0,build.py
+archives/p3/Quarter-R9-Source-QA.zip,0ea9caddd0e022ea6524194b9f7ede122bebea222aafbfdc17ddb209d2f4b3c9,18,1,build.sh

@@ -1,0 +1,126 @@
+--- a/build_perf.py
++++ b/build_perf.py
+@@ -98,7 +98,7 @@
+             subprocess.run([os.environ.get('ARM_OBJCOPY','arm-none-eabi-objcopy'),'--rename-section','.text=.romtext',obj],check=True)
+         campaign_objects.append(obj)
+ from build_wall_reciprocal import build as build_wall_reciprocal
+-reciprocal_asms=[] if args.no_reciprocal_table else [build_wall_reciprocal(R,64000 if args.campaign_native else 131072)]
++reciprocal_asms=[] if args.no_reciprocal_table else [build_wall_reciprocal(R,62464 if args.campaign_native else 131072)]
+ if reciprocal_asms:cmd+=['-DWALL_RECIPROCAL_TABLE=1']
+ cmd+=os.environ.get('EXTRA_CFLAGS','').split()
+ if args.scale==2 and args.yscale==2:cmd+=['-DFLOOR_FAST_BANK']
+--- a/build_wall_reciprocal.py
++++ b/build_wall_reciprocal.py
+@@ -1,6 +1,6 @@
+ """Pack the existing normalized reciprocal algorithm, exactly, into ROM.
+ 
+-The normal bank covers 256..131071. The native ROM stores 256..63999. Removing redundant town fence
++The normal bank covers 256..131071. The native ROM stores 256..62463. Removing redundant town fence
+ billboards restored the full fast range after the combat-tier experiment.
+ Both preserve the same arithmetic.
+ Very near clipped faces and larger widths use the original fallback.
+--- a/dungeon_props.inc
++++ b/dungeon_props.inc
+@@ -137,10 +137,12 @@
+   p->age=age;
+  }
+ }
+-static ROM_CODE int openNearbyProp(void){
++static ROM_CODE int openNearbyProp(void){return openNearbyPropFiltered(0);}
++static ROM_CODE int openNearbyPropFiltered(int leversOnly){
+  int closest=-1,best=295*295;
+  for(int i=0;i<worldPropCount;i++){
+   const WorldProp*p=&worldProps[i];
++  if(leversOnly&&p->kind!=PROP_SWITCH&&p->kind!=PROP_BONE_LEVER&&p->kind!=PROP_KING_LEVER)continue;
+   if(p->kind==PROP_LAMP||p->kind==PROP_VILE_CIRCLE||p->kind==PROP_VILE_ALTAR||p->kind==PROP_VILE_ENTRY||(spentProps&(1u<<i)))continue;
+   int d=distanceSq(px,pz,p->x,p->z);
+   if(d<best&&clearShot(px,pz,p->x,p->z)){closest=i;best=d;}
+--- a/expedition.inc
++++ b/expedition.inc
+@@ -49,6 +49,7 @@
+  pickupNotice=message;
+  pickupNoticeTime=2*16384;
+ }
++static ROM_CODE int openNearbyPropFiltered(int leversOnly);
+ static ROM_CODE int takeNearbyDrop(void){
+  int selected=-1,best=330*330;
+  for(int i=0;i<DROP_LIMIT;i++){
+@@ -73,7 +74,11 @@
+   return 1;
+  }
+  if((kind==HEALTH_POTION||kind==MANA_POTION||kind>=8)&&townBeltAdd(kind>=8?townDropItems[kind-8].kind:townLegacyKind(kind))){}
+- else if(!(kind>=8?items_add(&townInventory,townDropItems[kind-8]):addToBag(kind))){showPickup("INVENTORY FULL");return 1;}
++ else if(!(kind>=8?items_add(&townInventory,townDropItems[kind-8]):addToBag(kind))){
++  /* A failed pickup leaves the drop intact. Never open a chest by accident. */
++  if(!inTown&&openNearbyPropFiltered(1))return 1;
++  showPickup("INVENTORY FULL");return 1;
++ }
+  if(kind>=8)relicsPicked(&townDropItems[kind-8]);
+  if(kind==PATROL_TOKEN)patrolComplete=1;
+  drop->kind=0;
+--- a/main.c
++++ b/main.c
+@@ -237,9 +237,11 @@
+ }
+ #if HW_FLOOR && CAMPAIGN_NATIVE
+ static ROM_CODE void campaignStartRecovery(int block){
++ /* Damage and shield durability are handled by the caller. */
++ if(campaignRecoveryTicks||attackActive)return;
+  campaignRecoveryTicks=campaignRecoveryDuration(block);
+  blockImpact=block?(int)campaignRecoveryTicks:0;
+- /* Interrupt unreleased attacks without consuming their scroll or charge. */
++ /* Reset pending actions only when starting a new recovery. */
+  attackActive=attackTime=attackHit=magicCasting=townPendingSlot=0;
+  meleeSwingTarget=-1;
+  if(barrageShotsLeft)finishBarrage();
+@@ -273,7 +275,9 @@
+ #endif
+  }
+  townWear(3);int dealt=magicAbsorb(damage);
++#if !defined(QUARTER_R32_TEST) || !QUARTER_R32_TEST
+  playerHealth-=dealt;
++#endif
+  if(dealt)audioPlay(playerClass==1?AUDIO_HURT_ROGUE:playerClass==2?AUDIO_HURT_SORCERER:AUDIO_HURT,AUDIO_COMBAT);
+  if(playerHealth<=0){playerHealth=0;campaignRecoveryTicks=blockImpact=0;frenzyTime=0;}
+  flash=2200;return 1;
+@@ -297,7 +301,9 @@
+  if(playerHealth<=0)return;
+  if(playerHealth<=FRENZY_HP_COST){magicMessage=5;return;}
+  magicMessage=0;
++#if !defined(QUARTER_R32_TEST) || !QUARTER_R32_TEST
+  playerHealth-=FRENZY_HP_COST;
++#endif
+  frenzyTime=FRENZY_TIME;
+ }
+ static ROM_CODE void beginMeditation(void){
+@@ -325,7 +331,9 @@
+  if(playerHealth<=BARRAGE_HP_COST){magicMessage=5;return;}
+  int target=aimRanged();
+  if(target<0){magicMessage=4;return;}
++#if !defined(QUARTER_R32_TEST) || !QUARTER_R32_TEST
+  playerHealth-=BARRAGE_HP_COST;
++#endif
+  magicMessage=0;
+  barrageTarget=target;barrageShotsLeft=BARRAGE_ARROWS;barrageUntilShot=BARRAGE_RELEASE;
+ }
+@@ -1150,7 +1158,7 @@
+   /* Door and pickup actions consume the rest of a fresh A hold. */
+   if((pressed&1)&&!inTown&&((meleeLock<0&&takeNearbyDrop())||questTalk())){
+    meleeLock=-1;chaseWaypointActive=0;aNeedsRelease=1;
+-  }else if((pressed&1)&&meleeLock<0&&(inTown?useTown():useDoor()||openNearbyProp()||useStairs()))aNeedsRelease=1;
++  }else if((pressed&1)&&meleeLock<0&&(inTown?useTown():useDoor()||openNearbyProp()||(findRangedTarget(0)<0&&useStairs())))aNeedsRelease=1;
+   else if(!inTown&&!barrageRecovery){
+    if(meleeLock>=0){
+     const Enemy*m=&enemies[meleeLock];
+--- a/monsters.inc
++++ b/monsters.inc
+@@ -89,6 +89,9 @@
+  if(campaignQuestProtected(i)||counselRelocating(m))return;
+  unsigned shift=campaignHPShift(m->type);damage=(damage+((1u<<shift)-1))>>shift;
+ #endif
++#if defined(QUARTER_R32_TEST) && QUARTER_R32_TEST
++ damage=m->health;
++#endif
+  int remaining=(int)m->health-damage;m->health=remaining>0?remaining:0;m->flash=3;
+  if(m->health<=0)die(i);else {
+ #if HW_FLOOR && CAMPAIGN_NATIVE

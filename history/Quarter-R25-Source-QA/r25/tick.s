@@ -1,0 +1,33 @@
+.arm
+strb r1,[r0,#38]
+mov r1,#1200
+strh r1,[r0,#18]
+b resume
+@ Enter only from the non-positive HP branch
+bne skip
+ldrb r0,[r7,#38]
+cmp r0,#0
+beq animate
+cmp r0,#2
+bne skip
+ldrb r0,[r7,#28]
+cmp r0,#96
+beq skip
+ldrh r0,[r7,#18]
+sub r0,r0,#1
+cmp r0,#1200
+movhs r0,#1200
+subhs r0,r0,#1
+strh r0,[r7,#18]
+cmp r0,#0
+bne skip
+str r0,[r7]
+str r0,[r7,#4]
+strb r0,[r7,#38]
+strb r0,[r7,#29]
+push {r1}
+ldr r1,=0x20376f4
+mov r0,#1
+strb r0,[r1]
+pop {r1}
+b skip

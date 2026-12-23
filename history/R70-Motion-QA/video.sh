@@ -1,0 +1,3 @@
+set -eu
+args=(-f rawvideo -pixel_format rgba -video_size 240x160 -framerate 29.86375)
+ffmpeg -y -loglevel error "${args[@]}" -i before/p2.raw "${args[@]}" -i after/p2.raw -filter_complex "[0:v][1:v]hstack,scale=1440:480:flags=neighbor,pad=1440:554:0:74:color=0x101519,drawtext=font=DejaVuSans:text='R69    /    GUEST VIEW':fontsize=25:fontcolor=0xd0d3d6:x=32:y=24,drawtext=font=DejaVuSans:text='R70    /    GUEST VIEW':fontsize=25:fontcolor=0xf6c36b:x=752:y=24,format=yuv420p,split=2[a][b];[a]setpts=PTS-STARTPTS[x];[b]setpts=2*(PTS-STARTPTS),drawtext=font=DejaVuSans:text='0.5x':fontsize=25:fontcolor=white:x=669:y=24[y];[x][y]concat=n=2:v=1:a=0,fps=30" -c:v libx264 -threads 2 -preset veryfast -crf 15 -movflags +faststart ../R70-Compare.mp4
