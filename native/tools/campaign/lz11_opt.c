@@ -15,7 +15,7 @@ unsigned campaign_lz11_opt(const uint8_t*in,unsigned size,uint8_t*out){
    for(int at=head[h];at>=0&&p-(unsigned)at<=4096;at=prev[at]){
     if(in[at]!=in[p]||in[at+1]!=in[p+1]||in[at+2]!=in[p+2])continue;
     unsigned n=3;while(n<272&&p+n<size&&in[at+n]==in[p+n])n++;
-    if(n>best){best=n;d=p-at;}if(n==272)break;
+    if(n>best){best=n;d=p-at;}if(n==272||p+n==size)break;
    }
    prev[p]=head[h];head[h]=p;
   }

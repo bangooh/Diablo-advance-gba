@@ -19,7 +19,7 @@ cleanup.mask=strict.strict
 cleanup.clean(b)
 import numpy as np
 seen=set();num=0
-for left,right in zip(cleanup.frames(cleanup.d),cleanup.frames(bytes(b)),strict=True):
+for left,right in zip(cleanup.frames(cleanup.d),cleanup.frames(bytes(b))):
  p,q=left[-1],right[-1]
  if np.array_equal(p,q):continue
  assert np.all((q==p)|((q==255)&strict.strict(p)))

@@ -29,13 +29,12 @@ def codec(tmp):
         assert f(b,size,src,len(src))==0
         return b.raw
     return check
-def king(rom,path,check):
+def king_data(colors,path,check):
     a=mpyq.MPQArchive(str(path),listfile=False)
     def get(n):return read_mpq(a,n.replace('/','\\'))
     pal=get('Levels/L1Data/L1.PAL')
     white=get('Monsters/SkelAxe/White.TRN')
     general=get('Monsters/Monsters/GENRL.TRN')
-    colors=struct.unpack_from('<168H',rom,0x8f0d0)
     rgb=[tuple(((c>>s)&31)*255//31 for s in (0,5,10)) for c in colors]
     trans=[general[i if i!=255 else 0] for i in white]
     lut=[min(range(168),key=lambda j:sum((rgb[j][k]-pal[3*i+k])**2 for k in range(3))) if i!=255 else 0 for i in trans]
@@ -56,17 +55,19 @@ def king(rom,path,check):
                     cache[key]=blob
                 frames[FIRST+len(frames)]=(cache[key],(w,h,80-x0,height-y0,fx-x0,fy-y0))
     assert len(frames)==END-FIRST and len(indices)<255
-    rom[1081524:1081780]=bytes(indices).ljust(256,b'\0')
+    palette=bytes(indices).ljust(256,b'\0')
+    a.file.close()
     print('king',len(indices),'colors',len(cache),'poses',sum(align(len(b)) for b in cache.values()),flush=True)
-    return frames
+    return frames,palette
 LIMIT=0xc3b350  # Leave the R81 Diablo fast-row range and its threshold intact.
 START=0x56613c
 CODE=BASE
 SPACE=4096
 def repack(rom,path,tmp):
     check=codec(tmp)
-    frames=king(rom,path,check)
-    hits=impact(rom,path,check);print("impact",len(hits),flush=True)
+    colors=struct.unpack_from('<168H',rom,0x8f0d0)
+    frames,rom[1081524:1081780]=king_data(colors,path,check)
+    hits=impact_data(colors,path,check);print("impact",len(hits),flush=True)
     units={};refs={};tables={};sizes={}
     def unit(o,n,w,h):
         if o>=LIMIT:return
@@ -131,10 +132,9 @@ def repack(rom,path,tmp):
     assert len(payload)<=LIMIT
     rom[BASE:BASE+LIMIT]=payload.ljust(LIMIT,b'\0')
 
-def impact(rom,path,check):
+def impact_data(colors,path,check):
     a=mpyq.MPQArchive(str(path),listfile=False)
     pal=read_mpq(a,r'Levels\L1Data\L1.PAL')
-    colors=struct.unpack_from('<168H',rom,0x8f0d0)
     rgb=[tuple(((c>>s)&31)*255//31 for s in (0,5,10)) for c in colors]
     lut=[min(range(168),key=lambda j:sum((rgb[j][k]-pal[i*3+k])**2 for k in range(3))) for i in range(256)]
     lut[0]=0
@@ -158,4 +158,5 @@ def impact(rom,path,check):
     for b,w,h,x,y in poses:
         head.extend(struct.pack('<IHBBhh',BASE+SPACE+12*len(poses)+len(body),len(b)|32768,w,h,x,y))
         body.extend(b);body.extend(bytes(-len(body)%4))
+    a.file.close()
     return head+body

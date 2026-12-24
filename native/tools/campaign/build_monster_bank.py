@@ -7,8 +7,10 @@ from mpq_read import read_mpq
 from native_tables import retail,table
 import mpyq
 arc=mpyq.MPQArchive(sys.argv[1],listfile=False)
-source=retail((R/'reference/monstdat.cpp').read_text());rows=table(source,'MonsterData monsterdata[] = {')
-avail=[x!='MAT_NEVER' for x in re.findall(r'MAT_\w+',re.search(r'char MonstAvailTbl\[\] = \{(.*?)\};',source,re.S)[1])]
+recipe = R/'roster.json'
+if not recipe.exists():
+ source=retail((R/'reference/monstdat.cpp').read_text());rows=table(source,'MonsterData monsterdata[] = {')
+ avail=[x!='MAT_NEVER' for x in re.findall(r'MAT_\w+',re.search(r'char MonstAvailTbl\[\] = \{(.*?)\};',source,re.S)[1])]
 old=(R/'monster_assets.h').read_text();frames=[tuple(map(int,re.findall(r'-?\d+',x))) for x in re.findall(r'\{([^{}]+)\}',old.split('static const MonsterFrame monsterFrames[]={')[1].split('};')[0])]
 oldcount=len(frames);raw=(R/'monster-pixels.bin').read_bytes();bank=bytearray();lengths=[];escapes=[];seen={};new=[];rawhash=hashlib.sha256()
 def emit(pixels,frame,escape=255):
@@ -24,18 +26,25 @@ oldrecords=json.loads((R/'monster-manifest.json').read_text())['roster']
 types=[oldtypes];maps=[bytes(range(256))]*6;catalog=[];bodycache={};ai=['AI_ZOMBIE','AI_SKELSD','AI_FALLEN','AI_SCAV']
 pal=(R/'L1.PAL').read_bytes();palette=list(map(int,re.search(r'palette\[.*?\]\s*=\s*\{([^}]+)',(R/'assets.h').read_text()).group(1).split(',')));rgb=[((c&31)*255//31,((c>>5)&31)*255//31,((c>>10)&31)*255//31) for c in palette]
 lut=bytes(min(range(168),key=lambda j:sum((rgb[j][k]-pal[i*3+k])**2 for k in range(3))) for i in range(256))
-unique_rows=table(source,'UniqMonstStruct UniqMonst[] = {')[:10]
-enum_source=(R/'reference/gameplay/native/enums.h').read_text().split('typedef enum _monster_id {')[1].split('} _monster_id;')[0]
-native_ids={name:int(value,0) for name,value in re.findall(r'(MT_\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)',enum_source)}
-roster=[(native,v,None) for native,v in enumerate(rows) if avail[native] or native in (50,51,110)]
-for uid,u in enumerate(unique_rows):
- native=native_ids[u[0]];v=rows[native].copy()
- v[10]=u[1];v[7]=json.dumps('Monsters\\Monsters\\'+json.loads(u[2])+'.TRN')
- v[13]=str(2*int(u[3]) if int(u[3]) else int(v[13])+5);v[14]=v[15]=u[4];v[18]=u[6];v[21]=v[25]=u[7];v[22]=v[26]=u[8];v[29]=v[30]=u[9];v[33]=str((int(v[33])*2)&65535)
- # Quest speech/protection belongs to runtime state; retain the body's native
- # movement family for its hostile phase (Counselor/Succubus/Goat/etc.).
- if native in (50,51):roster=[(n,v,uid) if n==native else (n,base,old_uid) for n,base,old_uid in roster]
- else:roster.append((native,v,uid))
+if recipe.exists():
+ spec=json.loads(recipe.read_text())
+ roster=[];avail={}
+ for native,uid,enabled,*values in spec['actors']:
+  avail[native]=enabled
+  roster.append((native,dict(zip(spec['fields'],values)),uid))
+else:
+ unique_rows=table(source,'UniqMonstStruct UniqMonst[] = {')[:10]
+ enum_source=(R/'reference/gameplay/native/enums.h').read_text().split('typedef enum _monster_id {')[1].split('} _monster_id;')[0]
+ native_ids={name:int(value,0) for name,value in re.findall(r'(MT_\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)',enum_source)}
+ roster=[(native,v,None) for native,v in enumerate(rows) if avail[native] or native in (50,51,110)]
+ for uid,u in enumerate(unique_rows):
+  native=native_ids[u[0]];v=rows[native].copy()
+  v[10]=u[1];v[7]=json.dumps('Monsters\\Monsters\\'+json.loads(u[2])+'.TRN')
+  v[13]=str(2*int(u[3]) if int(u[3]) else int(v[13])+5);v[14]=v[15]=u[4];v[18]=u[6];v[21]=v[25]=u[7];v[22]=v[26]=u[8];v[29]=v[30]=u[9];v[33]=str((int(v[33])*2)&65535)
+  # Quest speech/protection belongs to runtime state; retain the body's native
+  # movement family for its hostile phase (Counselor/Succubus/Goat/etc.).
+  if native in (50,51):roster=[(n,v,uid) if n==native else (n,base,old_uid) for n,base,old_uid in roster]
+  else:roster.append((native,v,uid))
 for native,v,uid in roster:
  name=json.loads(v[10]);path=json.loads(v[2]);width=int(v[0]);counts=list(map(int,re.findall(r'\d+',v[8])));rates=list(map(int,re.findall(r'\d+',v[9])));an=[]
  for state,(letter,count,rate) in enumerate(zip('nwahds',counts,rates)):

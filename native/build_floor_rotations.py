@@ -3,7 +3,7 @@ Store integer coordinates doubled plus a nonzero-fraction flag. Negation then
 preserves floor rounding: floor(-n/256) == (-encoded)>>1. All 256 angles remain.
 """
 from pathlib import Path
-import hashlib,json,re,struct
+import hashlib,json,re,struct,sys
 from floor_camera import floor_geometry,values
 ROOT=Path(__file__).resolve().parent
 s=(ROOT/'assets.h').read_text();sine=list(map(int,re.search(r'sine\[.*?\]\s*=\s*\{([^}]+)',s)[1].split(',')))
@@ -26,6 +26,9 @@ for angle in range(64):
    assert -32768<tx<32768 and -32768<tz<32768
    bank.extend(struct.pack('<hh',tx,tz))
 digest=hashlib.sha256(bank).hexdigest();(ROOT/'floor-rotations.bin').write_bytes(bank)
+if '--sight' in sys.argv:
+    # These later options are absent from the Sight camera contract.
+    values = {k:v for k,v in values.items() if k not in ('TOWN_CAMERA_DISTANCE_PERCENT','CAMERA_UPRIGHT_WALLS')}
 camera_check=" || ".join(f"{name} != {value}" for name,value in values.items())
 (ROOT/'floor_rotations.h').write_text(f"""/* Exact floor samples for 64 bases; sign/swap recovers all 256 angles. */
 #define FLOOR_ROTATION_SAMPLES {count}

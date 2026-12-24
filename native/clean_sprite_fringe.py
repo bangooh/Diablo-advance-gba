@@ -69,7 +69,7 @@ def update_bank(path, frames, material, blue_material, shoes, label):
     return counts, hashlib.sha256(bank).hexdigest()
 
 
-def main(magic_only=False):
+def main(magic_only=False, actors_only=False, ground_only=False):
     header = ROOT / "assets.h"
     text = header.read_text()
     values = map(int, re.search(r"palette\[.*?\]\s*=\s*\{([^}]+)", text)[1].split(","))
@@ -77,6 +77,8 @@ def main(magic_only=False):
     # Corrected pixels must not count as material for subsequent passes.
     material = opaque_material(palette) - set(FRINGE.values())
     blue_material = {i for i, (r,g,b) in enumerate(palette) if b > max(r,g)} | set(FRINGE.values())
+    if ground_only:
+        return clean_ground(material, blue_material)
     if not magic_only:
         shoe_spec = json.loads((ROOT / "idle-feet-patches.json").read_text())["patches"]
         warrior_feet = {item["name"]: item["box"] for item in shoe_spec if item["bank"] == "warrior"}
@@ -108,6 +110,8 @@ def main(magic_only=False):
         monster_count, _ = update_bank(ROOT / "monster-pixels.bin",
             [(i, row[0], row[1], row[2]) for i, row in enumerate(monsters)], material, blue_material, {}, lambda _: "monsters")
     
+    if actors_only:
+        return
     magic = (ROOT / "magic_assets.h").read_text()
     clips = entries(magic, "magicClips[]={")
     frames = entries(magic, "magicFrames[]={")
@@ -143,6 +147,12 @@ def main(magic_only=False):
     asm = ROOT / "magic_bank.s"
     asm.write_text(re.sub(r"^@ SHA256 [0-9a-f]+", f"@ SHA256 {magic_sha}", asm.read_text()))
     if magic_only:return
+    corrected_drops = clean_ground(material, blue_material)
+    print(f"Blue-gray edge pixels corrected: warrior={warriors}, {dict(ranged_count)}, "
+          f"{dict(monster_count)}, actor casts/golem={cast}, ground drops={corrected_drops}")
+
+
+def clean_ground(material, blue_material):
     props = ROOT / "system_art.h"
     art = props.read_text()
     match = re.search(r"(static const u8 uiGroundPixels\[\d+\] = \{)([^}]+)", art)
@@ -155,10 +165,9 @@ def main(magic_only=False):
     if corrected_drops:
         lines = [",".join(map(str, drops[i:i+32])) + "," for i in range(0, len(drops), 32)]
         props.write_text(art[:match.start(2)] + "\n" + "\n".join(lines) + "\n" + art[match.end(2):])
-    print(f"Blue-gray edge pixels corrected: warrior={warriors}, {dict(ranged_count)}, "
-          f"{dict(monster_count)}, actor casts/golem={cast}, ground drops={corrected_drops}")
+    return corrected_drops
 
 
 if __name__ == "__main__":
     import sys
-    main("--magic-only" in sys.argv)
+    main("--magic-only" in sys.argv, "--actors-only" in sys.argv, "--ground-only" in sys.argv)

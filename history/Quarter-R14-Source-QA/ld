@@ -1,0 +1,1 @@
+SECTIONS { . = 0x09ff0450; .draw : { *(.draw) *(.sight) } . = 0x09ff08ec; .place : { *(.place) } . = 0x09ff0c98; .choose : { *(.choose) } . = 0x09ff0f60; .round : { *(.round) } . = 0x09ff11d8; .text : { *(.entry) *(.text*) *(.rodata*) } }

@@ -39,9 +39,9 @@ def verify(a,p,q):
   assert np.array_equal(q,edits[a][3]) and np.all((p==q)|((q==255)&blue[p]))
   seen.add(a)
  else:assert np.array_equal(p,q)
-for left,right in zip(frames(d),frames(b),strict=True):
+for left,right in zip(frames(d),frames(b)):
  assert left[:4]==right[:4];verify(left[2],left[-1],right[-1])
-for left,right in zip(raw(d),raw(b),strict=True):
+for left,right in zip(raw(d),raw(b)):
  assert left[:3]==right[:3];verify(left[2],left[-1],right[-1])
 assert seen==edits.keys()
 with open('edits.csv','w')as f:

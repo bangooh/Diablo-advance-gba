@@ -3,7 +3,7 @@ from scipy.ndimage import map_coordinates,distance_transform_edt
 pal=np.frombuffer(fetch('levels\\l1data\\l1.pal'),np.uint8).reshape(-1,3).astype(float)
 v=np.fromfile('palette.bin','<u2')
 gba=np.array([[(int(k)>>s&31)*255//31 for s in (0,5,10)] for k in v[:168]],dtype='i')
-from scipy.spatial import cKDTree
+from stable_kd import cKDTree
 tree=cKDTree(gba)
 def sample(a,x,y):
  fill=a[tuple(distance_transform_edt(a==0,return_distances=False,return_indices=True))]

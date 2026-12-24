@@ -22,11 +22,14 @@ Play solo or explore together in link multiplayer. Each player controls their ow
 
 ## Build and play
 
-1. Extract the offline builder ZIP and open the Windows x64 executable or macOS app. The Mac app supports Intel and Apple Silicon on macOS 11 or later.
-2. Run the builder and select an unmodified `DIABDAT.MPQ` from your copy of Diablo. Supported editions are original 1.0 (517,501,242 bytes) and GOG 1.09 (517,501,282 bytes). The builder checks the file contents.
-3. Choose a new `.gba` filename. Load the verified 32 MiB output in mGBA or on a compatible flash cartridge. Use **FLASH 128K** on EZ-FLASH Omega DE. Back up saves and start with a cold boot. Keep saves separate from the isometric port.
+1. Follow the [build guide](BUILDING.md) to install the pinned toolchains and Python dependencies.
+2. Run this command from the repository root with your own unmodified `DIABDAT.MPQ` and a new output directory.
 
-The builder works offline. It uses your MPQ to restore and verify an encrypted game image. It does not compile this repository. The fan tools are not commercially signed or notarized.
+   ```sh
+   python -B -u recovery/from_mpq.py /path/to/DIABDAT.MPQ ../r82-output --r82
+   ```
+
+3. Open `Diablo-Advance-R82.gba` in mGBA or use a compatible flash cartridge. Select **FLASH 128K** on EZ-FLASH Omega DE. Back up saves, cold boot and keep saves separate from the isometric port.
 
 ## Controls
 
@@ -49,9 +52,11 @@ Attacks prioritize the enemy straight ahead, then enemies at 45° and 90° to ei
 
 ## Source and testing
 
-[Build notes](BUILDING.md) describe the engine, tools and earlier revisions. The [R82 update](builder/r82) requires a verified private R81 image and your MPQ. A clean checkout plus an MPQ cannot yet compile the full game. No ROM or MPQ is included in this repository.
+The [source build](BUILDING.md) creates the full 32 MiB R82 image using this repository and your own MPQ. No existing ROM is required. The repository excludes ROM and MPQ files.
 
-The macOS builder reproduced the R82 image byte for byte with the original 1.0 archive. The GOG path was checked against the recorded digest. Testing with a physical GOG file, the Windows GUI and a hardware link cable is still pending. The multiplayer trailer sequence uses two emulator sessions with scripted synchronization.
+The Archive 1.0 build on Apple Silicon matched R82 byte for byte. GOG 1.09 is recognized by its digest. A full GOG build, Windows compilation and physical link-cable testing remain unverified.
+
+The multiplayer trailer sequence uses two emulator sessions with scripted synchronization.
 
 ## Credits
 

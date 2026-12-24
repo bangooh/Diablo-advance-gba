@@ -9,7 +9,7 @@ from clean_sprite_fringe import entries
 R=Path(__file__).resolve().parent
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('mpq');ap.add_argument('--magic-only',action='store_true');args=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('mpq');ap.add_argument('--magic-only',action='store_true');ap.add_argument('--bank',choices=['monster','ranged','warrior','ground']);args=ap.parse_args()
  archive=mpyq.MPQArchive(args.mpq,listfile=False)
  pal=read_mpq(archive,r'Levels\L1Data\L1_1.PAL')
  colors=[tuple(pal[i:i+3]) for i in range(0,768,3)]
@@ -40,7 +40,7 @@ def main():
    if 0<=xx<w and 0<=yy<h:
     at=yy*w+xx
     if data[at]!=255 and target[data[at]][2]>max(target[data[at]][:2]) and data[at]!=new:data[at]=new;counts[label]+=1
- if not args.magic_only:
+ if not args.magic_only and args.bank in (None,'warrior'):
   for action,name,width in [('AS','player',96),('AW','walk',96),('AT','attack',128)]:
    for d,group in enumerate(decode(get(fr'PlrGFX\Warrior\WLS\WLS{action}.CL2'),width)):
     for n,(h,rows) in enumerate(group):
@@ -49,6 +49,7 @@ def main():
      repair(data,122,99,rows,width//2-61,h-102,'warrior')
      text=text[:m.start(2)]+','.join(map(str,data))+text[m.end(2):]
   (R/'assets.h').write_text(text)
+ if not args.magic_only and args.bank in (None,'ranged'):
   ff=frames((R/'ranged_assets.h').read_text());bank=bytearray((R/'ranged-pixels.bin').read_bytes());idx=0
   bow=[]
   for folder,prefix,actions in [('Rogue','RLB',[('AS',96),('AW',96),('AT',128)]),('Sorceror','SLT',[('AS',96),('AW',96),('FM',128)])]:
@@ -73,6 +74,7 @@ def main():
     bank[off:off+w*hh]=data
   (R/'ranged-pixels.bin').write_bytes(bank)
   (R/'bow_strings.h').write_text('/* Source bow-tip positions, per native bow pose. */\nstatic const unsigned char bowStrings[224][4]={\n'+''.join('{'+','.join(map(str,p))+'},\n' for p in bow)+'};\n')
+ if not args.magic_only and args.bank in (None,'monster'):
   mf=entries((R/'monster_assets.h').read_text(),'monsterFrames[]={');bank=bytearray((R/'monster-pixels.bin').read_bytes());idx=0
   for monster in records():
    trn=normalize_translation(get(monster['translation'])) if monster['translation'] else bytes(range(256))
@@ -86,19 +88,21 @@ def main():
       data=bank[off:off+w*hh];repair(data,w,hh,translated,monster['width']//2-ax,h-ay,'monsters')
       bank[off:off+w*hh]=data
   (R/'monster-pixels.bin').write_bytes(bank)
- magic=(R/'magic_assets.h').read_text();clips=entries(magic,'magicClips[]={');fs=entries(magic,'magicFrames[]={');rs=entries(magic,'magicRows[]={');bank=bytearray((R/'magic-pixels.bin').read_bytes())
- for name,path,width,hero in [('GOLEMW',r'Monsters\Golem\GolemW.CL2',96,False),('GOLEMA',r'Monsters\Golem\GolemA.CL2',96,False)]+[(prefix+'FM',fr'PlrGFX\{folder}\{prefix}\{prefix}FM.CL2',width,True) for folder,prefix,width in [('Warrior','WLS',96),('Rogue','RLB',96),('Sorceror','SLT',128)]]:
-  art=int(re.search(r'#define ART_'+name+r' (\d+)',magic)[1]);first,count,dirs=clips[art];idx=first
-  for group in decode(get(path),width):
-   for h,rows in group[:count]:
-    start,w,hh,ax,ay=fs[idx];idx+=1
-    for x,y,new in points(rows,'casts_golem',name=='RLBFM'):
-     xx=x-width//2+ax;yy=y-h+(6 if hero else 0)+ay
-     if not(0<=xx<w and 0<=yy<hh):continue
-     off,bounds=rs[start+yy];lo=bounds&255;hi=bounds>>8
-     if lo<=xx<hi and bank[off+xx-lo]!=255 and target[bank[off+xx-lo]][2]>max(target[bank[off+xx-lo]][:2]) and bank[off+xx-lo]!=new:bank[off+xx-lo]=new;counts['casts_golem']+=1
- (R/'magic-pixels.bin').write_bytes(bank)
- if args.magic_only:return
+ if args.bank and args.bank!='ground':return
+ if args.bank!='ground':
+  magic=(R/'magic_assets.h').read_text();clips=entries(magic,'magicClips[]={');fs=entries(magic,'magicFrames[]={');rs=entries(magic,'magicRows[]={');bank=bytearray((R/'magic-pixels.bin').read_bytes())
+  for name,path,width,hero in [('GOLEMW',r'Monsters\Golem\GolemW.CL2',96,False),('GOLEMA',r'Monsters\Golem\GolemA.CL2',96,False)]+[(prefix+'FM',fr'PlrGFX\{folder}\{prefix}\{prefix}FM.CL2',width,True) for folder,prefix,width in [('Warrior','WLS',96),('Rogue','RLB',96),('Sorceror','SLT',128)]]:
+   art=int(re.search(r'#define ART_'+name+r' (\d+)',magic)[1]);first,count,dirs=clips[art];idx=first
+   for group in decode(get(path),width):
+    for h,rows in group[:count]:
+     start,w,hh,ax,ay=fs[idx];idx+=1
+     for x,y,new in points(rows,'casts_golem',name=='RLBFM'):
+      xx=x-width//2+ax;yy=y-h+(6 if hero else 0)+ay
+      if not(0<=xx<w and 0<=yy<hh):continue
+      off,bounds=rs[start+yy];lo=bounds&255;hi=bounds>>8
+      if lo<=xx<hi and bank[off+xx-lo]!=255 and target[bank[off+xx-lo]][2]>max(target[bank[off+xx-lo]][:2]) and bank[off+xx-lo]!=new:bank[off+xx-lo]=new;counts['casts_golem']+=1
+  (R/'magic-pixels.bin').write_bytes(bank)
+  if args.magic_only:return
  # CEL items have separate transparency conventions, supplied by their importer.
  module=ast.parse((R/'build_system_art.py').read_text());func=next(n for n in module.body if isinstance(n,ast.FunctionDef) and n.name=='cel')
  env={'struct':struct,'Image':Image};exec(compile(ast.Module(body=[func],type_ignores=[]),'cel','exec'),env)
@@ -111,6 +115,7 @@ def main():
    source=list(im.getdata());rows=[[v if v else -1 for v in source[y*96:(y+1)*96]] for y in range(im.height)]
    data=bank[off:off+w*hh];repair(data,w,hh,rows,48-ax,im.height-ay,'ground_items');bank[off:off+w*hh]=data
  art=art[:m.start(2)]+'\n'+''.join(','.join(map(str,bank[i:i+32]))+',\n' for i in range(0,len(bank),32))+art[m.end(2):];(R/'system_art.h').write_text(art)
+ if args.bank=='ground':return
  # Preserve the fixed grounding patches as part of the repaired asset recipe.
  spec=json.loads((R/'idle-feet-patches.json').read_text())
  bank=bytearray((R/'ranged-pixels.bin').read_bytes());text=(R/'assets.h').read_text()

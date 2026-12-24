@@ -1,6 +1,6 @@
 from assets import *
 from scipy.ndimage import map_coordinates
-from scipy.spatial import cKDTree
+from stable_kd import cKDTree
 import math
 def make():
  rgb=extract(1)[80:390,90:455].astype(float)

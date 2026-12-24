@@ -9,12 +9,19 @@ from native_tables import retail
 arc=mpyq.MPQArchive(sys.argv[1],listfile=False)
 raw=read_mpq(arc,r'Levels\L1Data\L1.TIL')
 tiles=[0]*4+[v+1 for v in struct.unpack('<'+'H'*(len(raw)//2),raw)]
-source=retail((root/'reference/monstdat.cpp').read_text())
-conv=[v.strip() for v in re.sub(r'//[^\n]*','',source.split('char MonstConvTbl[] = {',1)[1].split('};',1)[0]).split(',') if v.strip()]
-enums=(root/'reference/gameplay/native/enums.h').read_text().split('typedef enum _monster_id {',1)[1].split('} _monster_id;',1)[0]
-ids={name:int(value,0) for name,value in re.findall(r'(MT_\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)',enums)}
-kinds={}
-for row in json.loads((root/'campaign/monster-catalog.json').read_text())['records']:kinds.setdefault(row['native_id'],row['kind'])
+if (root/'dungeon.json').exists():
+ recipe=json.loads((root/'dungeon.json').read_text())
+ conv,ids=recipe['conversion'],recipe['ids']
+ kinds={}
+ for i,(native,*_) in enumerate(json.loads((root/'roster.json').read_text())['actors'],6):
+  kinds.setdefault(native,i)
+else:
+    source=retail((root/'reference/monstdat.cpp').read_text())
+    conv=[v.strip() for v in re.sub(r'//[^\n]*','',source.split('char MonstConvTbl[] = {',1)[1].split('};',1)[0]).split(',') if v.strip()]
+    enums=(root/'reference/gameplay/native/enums.h').read_text().split('typedef enum _monster_id {',1)[1].split('} _monster_id;',1)[0]
+    ids={name:int(value,0) for name,value in re.findall(r'(MT_\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)',enums)}
+    kinds={}
+    for row in json.loads((root/'campaign/monster-catalog.json').read_text())['records']:kinds.setdefault(row['native_id'],row['kind'])
 out=['#pragma once','/* Native L1 macros and Banner2 guards. Rebuild with tools/campaign/build_quest_early.py. */']
 for name,key,side in [('Rnd6','butcher_room',6),('Banner1','banner1',8),('Banner2','banner2',8)]:
  d=read_mpq(arc,'Levels\\L1Data\\'+name+'.DUN');a=struct.unpack('<'+'H'*(len(d)//2),d);w,h=a[:2];n=w*h

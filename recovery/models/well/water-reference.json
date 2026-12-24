@@ -1,0 +1,70 @@
+{
+  "source": "DIABDAT.MPQ levels/towndata/town.cel + town.min + sector1s.dun + town.pal",
+  "reference": "native town well interior; two 4x4 surface patches, excluding central pillar and rim",
+  "blue_rgb": [
+    [
+      19,
+      24,
+      49
+    ],
+    [
+      25,
+      28,
+      57
+    ],
+    [
+      27,
+      35,
+      70
+    ],
+    [
+      54,
+      54,
+      93
+    ]
+  ],
+  "width": 8,
+  "height": 4,
+  "indices": [
+    [
+      1,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2
+    ],
+    [
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  ]
+}

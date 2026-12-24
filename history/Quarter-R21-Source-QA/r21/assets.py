@@ -46,9 +46,22 @@ def extract(i):
  return im
 if __name__=='__main__':
  for i in range(1,5):Image.fromarray(extract(i)).crop((90,80,455,390)).save(f'r21/{i}.png')
+# Evaluate bilinear interpolation without fused multiply-add rounding.
+def shear(im,k,dy):
+ arr=np.asarray(im.convert('RGBa'))
+ y,x=np.indices(arr.shape[:2])
+ yy=(k*(x+.5)+(y+.5))+dy-.5
+ iy=np.floor(yy).astype(int)
+ w=(yy-iy)[:,:,None]
+ u=arr[iy.clip(0,len(arr)-1),x].astype(float)
+ v=arr[(iy+1).clip(0,len(arr)-1),x].astype(float)
+ out=u+(v-u)*w
+ out[(yy<-.5)|(yy>=len(arr)-.5)]=0
+ return Image.frombytes('RGBa',im.size,out.astype('u1').tobytes()).convert('RGBA')
+
 def images():
  from PIL import ImageDraw
- from scipy.spatial import cKDTree
+ from stable_kd import cKDTree
  v=np.fromfile('r21/palette.bin','<u2')
  pal=np.array([[(int(k)>>s&31)*255//31 for s in (0,5,10)] for k in v[:168]])
  tree=cKDTree(pal)
@@ -58,16 +71,21 @@ def images():
   mask=Image.new('L',(365,310));ImageDraw.Draw(mask).polygon(poly,fill=255)
   im=Image.fromarray(rgb);im.putalpha(mask)
   if i==0:im=front(rgb)
-  if i==1:im=im.transform(im.size,Image.Transform.AFFINE,(1,0,0,-.12,1,19),Image.Resampling.BILINEAR)
+  if i==1:im=shear(im,-.12,19)
   if i==3:im=im.transform(im.size,Image.Transform.AFFINE,(1,0,0,-.16,1,24),Image.Resampling.BILINEAR)
   if i==2:im=cavemouth(rgb)
   im=im.crop(im.getbbox()).resize(size,Image.Resampling.LANCZOS)
   a=np.array(im)
-  t=tree.query(np.clip(a[:,:,:3].astype(float)*[1.25,1.42,1.55,1.24][i],0,255))[1].astype('u1')
+  target=np.clip(a[:,:,:3].astype(float)*[1.25,1.42,1.55,1.24][i],0,255)
+  t=tree.query(target)[1].astype('u1')
+  # The first projection has quarter-step targets. Respect the search
+  # order between separate leaves when the distance is exactly tied.
+  if i==0:
+   t=tree.tree.query(target)[1].astype('u1')
   t[a[:,:,3]<128]=255
   yield t
 def ground_images():
- from scipy.spatial import cKDTree
+ from stable_kd import cKDTree
  v=np.fromfile('r21/palette.bin','<u2')
  pal=np.array([[(int(k)>>s&31)*255//31 for s in (0,5,10)] for k in v[:168]])
  tree=cKDTree(pal)

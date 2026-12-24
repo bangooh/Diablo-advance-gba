@@ -1,0 +1,7 @@
+set -e
+arm-none-eabi-gcc -mthumb -mcpu=arm7tdmi -mthumb-interwork -Os -fomit-frame-pointer -ffreestanding -fno-builtin -nostdlib -Wl,-T,ld -o box.elf box.c place.c -lgcc
+arm-none-eabi-objcopy -j .text -O binary box.elf box.bin
+wc -c box.bin
+arm-none-eabi-objcopy -j .place -O binary box.elf place.bin; wc -c place.bin
+arm-none-eabi-objcopy -j .draw -O binary box.elf draw.bin; wc -c draw.bin
+for section in round choose; do arm-none-eabi-objcopy -j .$section -O binary box.elf $section.bin; wc -c $section.bin; done

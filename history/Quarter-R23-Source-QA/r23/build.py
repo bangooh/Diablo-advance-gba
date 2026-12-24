@@ -35,7 +35,6 @@ for i in sorted(range(32),key=lambda i:-rows[i][0].size):
  b[addr:addr+px.size]=px.tobytes()
  f=1 if i<8 else 2
  im.paste(Image.fromarray(pal[px]).resize((w*f,h*f),0),(64+i%8*128-w*f//2,94+i//8*161-h*f//2))
-for j in range(8):draw.text((64+128*j,16),str(45*j)+'°',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',18),anchor='mm',fill='#ebce9a')
 im.save('r23/R23-Stairs.png')
 print(banks)
 assert min(k[1]for k in banks)>=0

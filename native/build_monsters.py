@@ -17,6 +17,9 @@ def fields(line):
     return [s.strip() for s in re.split(r',(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)(?![^{}]*\})', line.strip().strip('{}, '))]
 
 def records():
+    recipe = ROOT / 'roster.json'
+    if recipe.exists():
+        return json.loads(recipe.read_text())['cathedral']
     result = []
     for line in (ROOT/'reference/monstdat.cpp').read_text().splitlines():
         if '"Monsters' not in line or 'AI_' not in line:

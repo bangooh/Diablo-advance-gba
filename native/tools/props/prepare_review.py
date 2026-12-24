@@ -6,7 +6,7 @@ from pathlib import Path
 import sys,re,struct,json,hashlib
 import numpy as np
 from PIL import Image
-R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R),str(R/'tools/vendor/mpyq')]
+R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R),str(R/'tools'),str(R/'tools/vendor/mpyq')]
 from build_prop_sprites import cel_frames,sample
 from extract_assets import read_mpq,tile_frame
 import mpyq
@@ -30,6 +30,10 @@ records=[]
 # Reuse approved repeating stone/wood patterns, mapped once to this prop palette.
 for name in ['wood']:
  records.append(save(name,Image.open(R/f'source_assets/town_lower/{name}-8.png')))
+if '--active-only' in sys.argv:
+ archive=mpyq.MPQArchive(sys.argv[1],listfile=False)
+ for item in ('Barrel.CEL','Chest3.CEL'):
+  (P/item).write_bytes(read_mpq(archive,'Objects'+chr(92)+item))
 barrel=cel_frames((P/'Barrel.CEL').read_bytes(),96)[0]
 chest=cel_frames((P/'Chest3.CEL').read_bytes(),96)[0]
 # Original projected chest parallelograms, avoiding the black outline.
@@ -41,6 +45,8 @@ records.append(save('chest-front',surface(chest,[(32,68),(54,79),(54,89),(32,78)
 records.append(save('chest-side',surface(chest,[(58,77),(70,70),(70,84),(58,92)])))
 records.append(save('chest-top',surface(chest,[(34,64),(54,74),(69,66),(49,57)])))
 records.append(save('barrel-wood',surface(barrel,[(38,58),(52,58),(52,82),(38,82)])))
+if '--active-only' in sys.argv:
+ sys.exit(0)
 # Recover a complete native tree source piece, not pixels from the review sheet.
 a=mpyq.MPQArchive(sys.argv[1],listfile=False)
 h=(R/'campaign/town_assets.h').read_text();rows=re.search(r'townScenery\[.*?=\{(.*?)\};',h,re.S)[1]

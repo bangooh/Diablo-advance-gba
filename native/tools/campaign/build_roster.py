@@ -2,7 +2,12 @@ import sys,json,re,struct
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 from native_tables import retail,table
-rows=table(retail((R/'reference/monstdat.cpp').read_text()),'MonsterData monsterdata[] = {');catalog=json.loads((R/'campaign/monster-catalog.json').read_text())['records'];families=[];cost=[800]*6;family=[0,1,2,3,4,5];h=[]
+if (R/'roster.json').exists():
+ from native_tables import recipe_tables
+ rows,_=recipe_tables(R)
+else:
+ rows=table(retail((R/'reference/monstdat.cpp').read_text()),'MonsterData monsterdata[] = {')
+catalog=json.loads((R/'campaign/monster-catalog.json').read_text())['records'];families=[];cost=[800]*6;family=[0,1,2,3,4,5];h=[]
 for r in catalog:
  v=rows[r['native_id']];path=v[2]
  if path not in families:families.append(path)

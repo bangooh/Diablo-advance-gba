@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parent
 text=(ROOT/'assets.h').read_text()
 palette=list(map(int,re.search(r'palette\[.*?\]\s*=\s*\{([^}]+)',text)[1].split(',')))
 rgb=[(v&31,(v>>5)&31,(v>>10)&31) for v in palette]
+images=dict(re.findall(r'static const u8 (\w+)\[\]=\{([^}]+)',text))
 out=['/* Frame-specific planted-foot contact; player ground anchor stays fixed. */',
      'typedef struct {u8 x,y;} FootContact;']
 audit=[]
@@ -13,7 +14,7 @@ for name in ('player','walk','attack'):
     contacts=[]
     for sw,sh,ident,ground in re.findall(r'\{(\d+),(\d+),(\w+),(\d+)\}',table):
         w,h=int(sw),int(sh)
-        data=list(map(int,re.search(r'\b'+ident+r'\[\]=\{([^}]+)',text)[1].split(',')))
+        data=list(map(int,images[ident].split(',')))
         boots=[]
         for y in range(h*3//5,h):
             for x in range(w//2-30,w//2+31):

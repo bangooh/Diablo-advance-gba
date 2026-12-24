@@ -19,7 +19,7 @@ def build(blob,add,ground,pieces,floorrecords,colors,townshades,original):
  # use the same terrain palette/pattern policy as adjacent land, keeping the
  # visible pattern set within the 63-slot affine cache.
  shoreline_ids |= TREE_ROOT_PIECES
- if np is None:
+ if np is None or '--defer-rocks' in __import__('sys').argv:
   from build_town_hardware_plain import build_plain
   return build_plain(blob,add,ground,pieces,floorrecords,colors,townshades,original,water_ids,bridge_ids,shoreline_ids)
  ids=sorted(set(ground)-water_ids-bridge_ids-{0});weights=np.array([ground.count(n) for n in ids],dtype=np.float32)

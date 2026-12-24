@@ -22,7 +22,7 @@ def arch_height(u):
     return ARCH[segment] + (ARCH[segment + 1] - ARCH[segment]) * fraction // 108
 
 
-def main():
+def main(materials_only=False):
     palette = entries(ROOT / "assets.h", "palette")
     shades = entries(ROOT / "shades.h", "shades")
     rgb = [tuple((value >> s) & 31 for s in (0, 5, 10)) for value in palette]
@@ -87,6 +87,9 @@ def main():
         "texture_bytes": len(bank),
         "sha256_textures": sha256(bank).hexdigest(),
     }, indent=2) + "\n")
+
+    if materials_only:
+        return
 
     # Palette composition stays outside the sprite pixel loop. Transparent
     # pixels are still rejected before any lookup.

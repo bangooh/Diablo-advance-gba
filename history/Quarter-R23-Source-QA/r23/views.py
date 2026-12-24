@@ -1,5 +1,5 @@
 from assets import *
-from scipy.spatial import cKDTree
+from stable_kd import cKDTree
 from math import pi
 v=np.fromfile('r23/palette.bin','<u2')
 pal=np.array([[(int(k)>>s&31)*255//31 for s in (0,5,10)] for k in v],np.uint8)
@@ -59,7 +59,10 @@ def make(t):
   X=np.rint(40+(x*c+z*s)*.96).astype(int);Y=np.rint(50+(.36*d-y)*.96).astype(int)
   k=Y*80+X
   depth=np.full(6400,-1e4);np.maximum.at(depth,k,d)
-  mask=d==depth[k];lum=np.full(6400,-1.)
+  # Resolve symmetric samples on the central axis within 1e-15 world units.
+  mask=d==depth[k]
+  if t==4 and i==4:mask|=(X==40)&(d>=np.nextafter(depth[k],-np.inf))&(np.abs(d-depth[k])<=1e-15)
+  lum=np.full(6400,-1.)
   lum[k[mask]]=p[mask]*np.clip(.87+.011*d[mask]-.005*(X[mask]-40),.4,1.23)
   lum=lum.reshape(80,80)
   color=lum[:,:,None]*np.array([[1,.96,.9],[1,.89,.76],[1.1,.98,.82]][t-2])

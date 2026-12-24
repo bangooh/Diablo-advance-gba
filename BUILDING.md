@@ -1,57 +1,60 @@
-# Build notes for Diablo Advance
+# Build Diablo Advance 0.8.0 (R82)
 
-The [R82 build](builder/r82) requires a verified R81 ROM and your own DIABDAT.MPQ. The repository does not include the R81 ROM or a complete source build for it.
+The only game file you supply is an unmodified `DIABDAT.MPQ` from your own installation. The build compiles the engine, converts assets locally and applies the historical source revisions in a temporary directory. It accepts no base ROM. Keep your archive, build directory and saves outside the checkout.
 
-## Historical R78 pipeline
+## Tested environment
 
-The target is a 32 MiB ROM with SHA-256
-`07fbc5dc5b4282ec693f0db71909eb6521dd61c90cabf5fec802224cb282ff6a`.
-The repository contains development sources and tests. It does not contain a ROM, an MPQ, a bundled game image, or a ready-to-use set of extracted game assets.
+- Apple Silicon macOS with Apple Command Line Tools, including `cc`, `c++`, `xcrun`, Bash and `patch`
+- CPython 3.9.6 with the packages in [requirements.txt](recovery/requirements.txt)
+- FFmpeg 7.1.1 available on PATH
+- Arm GNU Toolchain **15.3.Rel1** (GCC 15.3.1) and **14.2.Rel1** (GCC 14.2.1), both targeting `arm-none-eabi`
 
-## Build status
+The initial and final stages use the 15.3 tools. The audio, rendering and gameplay revisions use 14.2. The generated instructions, linker layout and ROM checksums depend on these versions. Install the two toolchains in separate directories. The 14.2 directory below may be an extracted tarball.
 
-A clean clone plus DIABDAT.MPQ can run the asset checks below. Building R78 currently also requires a private QR75.gba. The native asset pipeline and historical patches are still being reconstructed. The builder fails on a mismatched input or output instead of exporting an unverified ROM.
+## Build
 
-## Check your own DIABDAT.MPQ
-
-Use Python 3.9–3.12 with audioop, a C compiler and FFmpeg 7.1.1. Extract the MPQ from your installation before running these commands. Keep private inputs and outputs outside the checkout.
+Run in the repository root. Replace the paths with your own. The output directory must be new. The build needs several GiB of free temporary space on its volume. Run with Python assertions enabled.
 
 ```sh
-cd builder
-python3 -m unittest -v
-python3 check_assets.py /path/to/DIABDAT.MPQ
+python3.9 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r recovery/requirements.txt
+
+export PATH="/Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin:$PATH"
+export ARM14_BIN="$HOME/toolchains/arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi/bin"
+arm-none-eabi-gcc -dumpfullversion
+"$ARM14_BIN/arm-none-eabi-gcc" -dumpfullversion
+ffmpeg -version
+
+python -B -u recovery/from_mpq.py "$HOME/Downloads/DIABDAT.MPQ" ../r82-output --r82
 ```
 
-| Edition | Bytes | Test coverage |
+Once the dependencies are installed, compilation and asset conversion run locally. The build verifies each major revision before continuing. The full build publishes one file in the output directory after verification. If a stage fails, check the first reported mismatch, the compiler versions and the MPQ hash.
+
+## Verify
+
+```sh
+shasum -a 256 ../r82-output/Diablo-Advance-R82.gba
+```
+
+The file must contain **33,554,432 bytes** and match this SHA-256.
+
+```text
+bc0b63c0dc58369dfdecb371e1d1d29c82e8a9c3d3bcbeeb9a314477dead88bf
+```
+
+| MPQ edition | Bytes | Source-build coverage |
 | --- | ---: | --- |
-| Archive 1.0 | 517501242 | Full incremental R78 build |
-| GOG 1.09 | 517501282 | Manifest identification only. A real GOG file is still needed for end-to-end verification. |
+| Archive 1.0 | 517,501,242 | Full R82 build and byte comparison |
+| GOG 1.09 | 517,501,282 | Recognized by [size and SHA-256](recovery/editions.py). Full build unverified |
 
-Both entries use exact SHA-256 values from the [original port build guide](https://github.com/bangooh/diablo-gba/blob/main/docs/BUILDING.md). The known difference in the logo video is outside the files read by this incremental builder.
-
-## Export native build inputs without a ROM
-
-With Pillow installed, run this command from the repository root. The output directory must be new and outside the repository.
-
-```sh
-python3 recovery/export_assets.py /path/to/DIABDAT.MPQ /path/to/private/verified-assets
-```
-
-This regenerates 982 wall faces, terrain tables, 224 firebolt frames and 149 sound slots. It uses the renderer's color and lighting lookup tables. Each output bank is checked against the source manifest. The export still lacks the full actor, town, equipment, music and UI banks, among other inputs. Keep the generated files private.
-
-## Build R78 with a private reference
-
-Install GNU Arm Embedded binutils and follow [the builder guide](builder/README.md). From the builder directory run
-
-```sh
-python3 build.py /path/to/DIABDAT.MPQ --base /path/to/QR75.gba -o /path/to/new/QR78.gba
-```
+The final checksum applies to either input. The build stops if the generated ROM differs. Other operating systems and toolchain versions have not been tested end to end.
 
 ## Source layout
 
-- [builder](builder) converts terrain tables, firebolt frames and monster audio and assembles the R76–R78 changes.
-- [native](native) contains the earlier Sight engine, campaign logic, rendering and conversion tools. Generated headers, art and sound banks must be restored separately.
-- [history](history) preserves source snapshots and tests by revision. Historical scripts reference local files and toolchains. They are for review and reconstruction, and may write to fixed paths. Run them only in isolated working directories after reviewing the inputs.
-- [recovery](recovery) records the known build chain, checksums and reproducibility tests. Its archive index describes private inputs. Those archives are not distributed here.
+- [native](native) contains the campaign engine and conversion tools.
+- [recovery](recovery) orchestrates the complete source build and verifies the generated assets.
+- [history](history) contains revision-specific source snapshots. The orchestrator selects the branches used in R82.
+- [builder](builder) contains the historical incremental tools and [final revisions](builder/r82). Their standalone base-image arguments are internal intermediate files in the full build.
 
-No release ROM is distributed. Third-party code retains its own notices.
+Third-party code retains its original notices. Keep all generated game data private.

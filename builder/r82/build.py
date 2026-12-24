@@ -4,14 +4,19 @@ from pathlib import Path
 from bank import repack,CODE,SPACE
 SRC=Path(__file__).resolve().parent
 R81='af5977bbca402ce23aa03f8aa94cdc2d551b094705d45192715fa3e45550bfe3'
-def install(r,tmp):
+def compile_hooks(tmp):
     def arm(tool,*args):
         return subprocess.check_output(['arm-none-eabi-'+tool,*args],cwd=tmp)
     arm('gcc','-mcpu=arm7tdmi','-marm','-Os','-ffreestanding','-nostdlib',f'-Wl,-Ttext={hex(0x8000000+CODE)},-e,player','-o','hooks.elf',SRC/'actors.c',SRC/'player.s','-lgcc')
     arm('objcopy','-O','binary','-j','.text','hooks.elf','hooks.bin')
     sym={v[2]:int(v[0],16) for v in map(str.split,arm('nm','hooks.elf').decode().splitlines()) if len(v)==3}
     code=(tmp/'hooks.bin').read_bytes()
-    assert len(code)<=SPACE and not any(r[CODE:CODE+SPACE])
+    if len(code)>SPACE: raise ValueError("Oversized hooks")
+    return code,sym
+
+def install(r,tmp):
+    code,sym=compile_hooks(tmp)
+    assert not any(r[CODE:CODE+SPACE])
     r[CODE:CODE+len(code)]=code
     def patch(off,old,new):
         assert struct.unpack_from('<I',r,off)[0]==old

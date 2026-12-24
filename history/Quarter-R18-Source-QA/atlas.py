@@ -1,6 +1,6 @@
 from floor import *
 from scipy.ndimage import distance_transform_edt
-from scipy.spatial import cKDTree
+from stable_kd import cKDTree
 from inspectwall import pal as gba
 y,x=np.indices((32,32))
 solid=[167,155,134,113,105,67,49,35]

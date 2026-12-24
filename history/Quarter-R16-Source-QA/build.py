@@ -2,7 +2,7 @@ from metric import *
 from original import fetch
 from pathlib import Path
 from hashlib import sha256
-from scipy.spatial import cKDTree
+from stable_kd import cKDTree
 from scipy.ndimage import gaussian_filter1d,map_coordinates,distance_transform_edt
 assert sha256(b).hexdigest()=='f0b06203d63343de2c687fb86e841f6f134f6126293f5417a56213f33e77ca8e'
 for ext in ('min','til','pal','cel'):

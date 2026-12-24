@@ -48,7 +48,7 @@ if __name__=='__main__':
  for i in range(1,5):Image.fromarray(extract(i)).crop((90,80,455,390)).save(f'r22/{i}.png')
 def images():
  from PIL import ImageDraw
- from scipy.spatial import cKDTree
+ from stable_kd import cKDTree
  v=np.fromfile('r22/palette.bin','<u2')
  pal=np.array([[(int(k)>>s&31)*255//31 for s in (0,5,10)] for k in v[:168]])
  tree=cKDTree(pal)
@@ -67,7 +67,7 @@ def images():
   t[a[:,:,3]<128]=255
   yield t
 def ground_images():
- from scipy.spatial import cKDTree
+ from stable_kd import cKDTree
  v=np.fromfile('r22/palette.bin','<u2')
  pal=np.array([[(int(k)>>s&31)*255//31 for s in (0,5,10)] for k in v[:168]])
  tree=cKDTree(pal)

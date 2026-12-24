@@ -1,7 +1,6 @@
 """Approved roofless smithy: reusable framed wall and baked workshop panel."""
 from pathlib import Path
 import json,struct
-import numpy as np
 from PIL import Image,ImageDraw
 R=Path(__file__).resolve().parents[2];P=R/'source_assets/town_lower/smithy';P.mkdir(exist_ok=True)
 house=list(struct.unpack('<8H',(P.parent/'palette-8.bgr555').read_bytes()))

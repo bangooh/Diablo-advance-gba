@@ -14,6 +14,8 @@ ROCK_PIECES = {218,219,221,222,223,224,225,226,227,229,231,232,233,234,1167}
 TREE_FAMILIES = [{105,106,107,108},set(range(116,132)),set(range(132,164)),
                  set(range(164,172)),set(range(172,184)),set(range(184,218)),set(range(358,366))]
 
+import sys
+
 def groups(grid, building_ids):
     # Central original well: source MIN pieces 258..261, one native view.
     yield [(x-8,z-8) for z in (70,71) for x in (60,61)],2
@@ -111,6 +113,8 @@ def lower_well_view(image,ax,ay):
 def build(images,grid,building_ids,sol,lut,add,compress):
     frames=[];instances=[];seen={};cells=[0]*6400;counts=[0,0,0,0,0];row_cache={};row_bytes=0;table_bytes=0
     upright=upright_images(images)
+    # The historical build appended grounded rocks after the complete town bank.
+    deferred_rocks = '--defer-rocks' in sys.argv
     rock_collisions=[];rock_released=set()
     from rock_grounding import rock_image,rock_contact
     from town_access import select
@@ -124,7 +128,7 @@ def build(images,grid,building_ids,sol,lut,add,compress):
         composed=composite(upright if kind in (0,3,4) else images,grid,positions)
         if composed is None:continue
         image,ax,ay,wx,wz=composed
-        if kind==1:
+        if kind==1 and not deferred_rocks:
             key=tuple(grid[z+8][x+8] for x,z in positions)
             image,ax,ay,radius=rock_image(image,key)
             wx,wz,released_cells=rock_contact(positions,grid,sol)
@@ -159,7 +163,7 @@ def build(images,grid,building_ids,sol,lut,add,compress):
         return 'static const '+typ+' '+name+'[]['+str(width)+']={'+','.join('{'+','.join(map(str,row))+'}' for row in values)+'};'
     header=['#define TOWN_NATIVE_PROP_ROWS 1',rows('townNativePropFrames','unsigned',frames,8),rows('townNativeProps','short',instances,4),
             'static const u8 townNativePropCells[6400]={'+','.join(map(str,cells))+'};']
-    header += ['#define TOWN_ROCK_GROUNDED 1',rows('townRockCollision','short',rock_collisions,3),'static const u16 townRockReleasedCells[]={'+','.join(map(str,sorted(rock_released)))+'};']
+    if not deferred_rocks:header += ['#define TOWN_ROCK_GROUNDED 1',rows('townRockCollision','short',rock_collisions,3),'static const u16 townRockReleasedCells[]={'+','.join(map(str,sorted(rock_released)))+'};']
     header += ['static const u16 townRemovedRockCells[]={'+','.join(map(str,released))+'};']
     from build_low_fences import build as build_fences
     mesh,mesh_report=build_fences(images,grid,selected,sol,lut,add,compress)

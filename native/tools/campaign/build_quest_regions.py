@@ -43,13 +43,20 @@ print('PASS exact DUN macro/monster/object roundtrip; runtime entry adapters rem
 # Retail DUN codes are indices into MonstConvTbl, not campaign monster IDs.
 import re
 from native_tables import retail
-source=retail((R/'reference/monstdat.cpp').read_text())
-conv=[v.strip() for v in re.sub(r'//[^\n]*','',source.split('char MonstConvTbl[] = {',1)[1].split('};',1)[0]).split(',') if v.strip()]
-assert all(v=='0' or re.fullmatch(r'MT_\w+',v) for v in conv)
-enums=(R/'reference/gameplay/native/enums.h').read_text().split('typedef enum _monster_id {',1)[1].split('} _monster_id;',1)[0]
-ids={name:int(value,0) for name,value in re.findall(r'(MT_\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)',enums)}
-kinds={}
-for row in json.loads((R/'campaign/monster-catalog.json').read_text())['records']:kinds.setdefault(row['native_id'],row['kind'])
+if (R/'dungeon.json').exists():
+ recipe=json.loads((R/'dungeon.json').read_text())
+ conv,ids=recipe['conversion'],recipe['ids']
+ kinds={}
+ for i,(native,*_) in enumerate(json.loads((R/'roster.json').read_text())['actors'],6):
+  kinds.setdefault(native,i)
+else:
+ source=retail((R/'reference/monstdat.cpp').read_text())
+ conv=[v.strip() for v in re.sub(r'//[^\n]*','',source.split('char MonstConvTbl[] = {',1)[1].split('};',1)[0]).split(',') if v.strip()]
+ assert all(v=='0' or re.fullmatch(r'MT_\w+',v) for v in conv)
+ enums=(R/'reference/gameplay/native/enums.h').read_text().split('typedef enum _monster_id {',1)[1].split('} _monster_id;',1)[0]
+ ids={name:int(value,0) for name,value in re.findall(r'(MT_\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)',enums)}
+ kinds={}
+ for row in json.loads((R/'campaign/monster-catalog.json').read_text())['records']:kinds.setdefault(row['native_id'],row['kind'])
 def array(name,values,typ='u8'):
  return 'static const '+typ+' '+name+'[]={'+','.join(map(str,values))+'};'
 def guards(name,rows):
@@ -61,8 +68,11 @@ def macros(name):
  return struct.unpack_from('<'+'H'*(w*h),data,4)
 water=next(m for m in report['maps'] if m['name']=='Foulwatr')
 assert water['counts']['monsters']==38
-pwater=(R/'reference/gameplay/native/drlg_l1.cpp').read_text().split('BYTE PWATERIN',1)[1].split('{',1)[1].split('};',1)[0]
-pwater=list(map(int,re.findall(r'\b\d+\b',re.sub(r'//[^\n]*','',pwater))))
+if (R/'dungeon.json').exists():
+ pwater=recipe['water_in']
+else:
+ pwater=(R/'reference/gameplay/native/drlg_l1.cpp').read_text().split('BYTE PWATERIN',1)[1].split('{',1)[1].split('};',1)[0]
+ pwater=list(map(int,re.findall(r'\b\d+\b',re.sub(r'//[^\n]*','',pwater))))
 assert pwater[:2]==[6,6] and len(pwater)==74
 raw=read_mpq(arc,'Levels\\L1Data\\L1.TIL');tiles=[0]*4+[v+1 for v in struct.unpack('<'+'H'*(len(raw)//2),raw)]
 waterheader=['/* Rebuild from pinned native sources with build_quest_regions.py. */',array('questWaterMacros',macros('Foulwatr')),array('questWaterEntrance',pwater[38:]),guards('questWaterGuards',water['layers']['monsters']),

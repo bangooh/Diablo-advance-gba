@@ -6,7 +6,11 @@ def build(root):
     p=root/'build/combat_monsters.h'
     h=p.read_text()
     data=json.loads((root/'campaign/unique_colors.json').read_text())
-    native=table(retail((root/'reference/monstdat.cpp').read_text()),'UniqMonstStruct UniqMonst[] = {')
+    if (root/'roster.json').exists():
+        from .native_tables import recipe_tables
+        _,native=recipe_tables(root)
+    else:
+        native=table(retail((root/'reference/monstdat.cpp').read_text()),'UniqMonstStruct UniqMonst[] = {')
     rows=[native[r['id']] for r in data]
     bases=[r['base'] for r in data]
     types=h.split('monsterTypes[]={')[1].split('};')[0].strip().splitlines()

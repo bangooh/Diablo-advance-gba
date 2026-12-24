@@ -55,3 +55,18 @@ def table(source, declaration):
             for line in body.splitlines() if re.match(r'\s*\{\s*(?:\d+|MT_)', line)]
 
 
+
+
+def recipe_tables(root):
+    """Expand only fields needed by roster, translation and AI generators."""
+    import json
+    spec = json.loads((root/'roster.json').read_text())
+    rows = {}
+    for i, uid, enabled, *values in spec['actors']:
+        if i in rows and uid is not None:
+            continue
+        rows[i] = dict(zip(spec['fields'], values))
+        rows[i].update(zip(spec['extra_fields'], spec['extras'][str(i)]))
+    unique = {int(k):v for k,v in spec['uniques'].items()}
+    unique.update({i:[None,None,t] for i,t in enumerate(spec['translations'])})
+    return rows, unique

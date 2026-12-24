@@ -7,10 +7,16 @@ from native_tables import retail,table
 from build_monsters import decode,normalize_translation,mpyq,read_mpq
 
 def build(mpq):
-    source=retail((root/'reference/monstdat.cpp').read_text())
-    u=table(source,'UniqMonstStruct UniqMonst[] = {')
-    rows=table(source,'MonsterData monsterdata[] = {')
-    ids={n:int(v,0) for n,v in re.findall(r'(MT_\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)',(root/'reference/gameplay/native/enums.h').read_text().split('typedef enum _monster_id {')[1].split('} _monster_id;')[0])}
+    if (root/'roster.json').exists():
+        from native_tables import recipe_tables
+        rows,u=recipe_tables(root)
+        selected=[(i,v,v[0]) for i,v in u.items() if i>=10]
+    else:
+        source=retail((root/'reference/monstdat.cpp').read_text())
+        u=table(source,'UniqMonstStruct UniqMonst[] = {')
+        rows=table(source,'MonsterData monsterdata[] = {')
+        ids={n:int(v,0) for n,v in re.findall(r'(MT_\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)',(root/'reference/gameplay/native/enums.h').read_text().split('typedef enum _monster_id {')[1].split('} _monster_id;')[0])}
+        selected=[(i,v,ids[v[0]]) for i,v in enumerate(u) if i>=10 and v[0] in ids]
     catalog=json.loads((root/'campaign/monster-catalog.json').read_text())['records']
     normal={a['native_id']:a for a in catalog if a['normal']}
     arc=mpyq.MPQArchive(mpq,listfile=False)
@@ -29,9 +35,9 @@ def build(mpq):
     for fam in json.loads((root/'campaign/palette-sharing.json').read_text())['families']:
         for k in fam['types']:body[k]=fam
     maps={};result=[];old_error=new_error=changed=total=0
-    for uid,v in enumerate(u):
-        if uid<10 or v[0] not in ids or ids[v[0]] not in normal or not 1<=int(v[3])<=16:continue
-        a=normal[ids[v[0]]];base=a['kind'];fam=body[base];key=tuple(fam['types'])
+    for uid,v,native_id in selected:
+        if native_id not in normal or not 1<=int(v[3])<=16:continue
+        a=normal[native_id];base=a['kind'];fam=body[base];key=tuple(fam['types'])
         if key not in maps:
             r=rows[a['native_id']];counts=collections.Counter()
             for letter,n in zip('nwahds',map(int,re.findall(r'\d+',r[8]))):

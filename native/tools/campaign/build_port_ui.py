@@ -3,6 +3,7 @@ from pathlib import Path
 import sys,re,struct,importlib.util
 from PIL import Image
 R=Path(__file__).resolve().parents[2];ref=R.parent/'diablo-gba-reference/game-source';out=R/'campaign/port_items/generated';sys.path.insert(0,str(ref/'tools'))
+mpq=sys.argv[1] if len(sys.argv)>1 else str(R.parent/'port-inputs/DIABDAT.MPQ')
 raw=(ref/'source_assets/inventory/town.pal').read_bytes();pal=[sum((raw[i*3+k]>>3)<<(5*k) for k in range(3)) for i in range(256)]
 (ref/'generated/town_palette.bin').write_bytes(struct.pack('<256H',*pal))
 import pack_npc_cursor_stage62 as cursor
@@ -56,7 +57,7 @@ for v in border:
 # Original CharBut frame 2 and source pack_ui128.py's square cross crop.
 import mpyq
 from extract_assets import read_mpq
-archive=mpyq.MPQArchive(str(R.parent/'port-inputs/DIABDAT.MPQ'),listfile=False)
+archive=mpyq.MPQArchive(mpq,listfile=False)
 raw=read_mpq(archive,'Data\\CharBut.CEL');start,end=struct.unpack_from('<II',raw,8);data=raw[start:end];pixels=bytearray();at=0
 while at<len(data):
  n=data[at];at+=1
@@ -77,7 +78,7 @@ for v in button_small.tobytes():
 # Execute the supplied port's belt packers on its original extracted artwork.
 import subprocess
 control=ref/'source_assets/control';control.mkdir(exist_ok=True)
-if not (control/'Panel8-0.png').exists():subprocess.run([sys.executable,str(ref/'tools/extract_control.py'),str(R.parent/'port-inputs/DIABDAT.MPQ'),str(control)],check=True,stdout=subprocess.DEVNULL)
+if not (control/'Panel8-0.png').exists():subprocess.run([sys.executable,str(ref/'tools/extract_control.py'),mpq,str(control)],check=True,stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable,str(ref/'tools/pack_belt.py')],check=True,stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable,str(ref/'tools/pack_belt129.py')],check=True,stdout=subprocess.DEVNULL)
 def packed_belt(file,name):
@@ -97,6 +98,7 @@ for t,rgb in enumerate(globe_targets):
   choices.append(i)
  c=sum(v<<(5*k) for k,v in enumerate(rgb));globe_colors.append(remap[nearest(c,choices)])
 (out/'port_ui_art.h').write_text(array('portUiPalette',ui,'u16')+array('portUiRemap',remap)+array('portStatusFrame',frame)+array('portInventoryPanels',panels)+array('portInventoryBorder',border)+array('portInfoFont',small)+array('portTinyFont',tiny)+array('portShellPalette',shell,'u16')+array('portShellBorder',border_shell)+array('portStatPlus',plus)+array('portBeltTiles',struct.unpack('<368H',belt),'u16')+array('portBeltPalette',beltpal,'u16')+array('portGlobeColors',globe_colors))
+if '--art-only' in sys.argv:sys.exit(0)
 # Import the port's complete item-description formatter without gameplay HUD drawing.
 s=(ref/'src/infopanel.inc').read_text();a=s.index('static char info_lines');b=s.index('static UI_FN void info_render')
 # section before info_render also contains unrelated raster plumbing: select functions by name.

@@ -1,0 +1,503 @@
+{
+  "approval": "REVIEW ONLY - not integrated into ROM",
+  "source": "Meshy low-poly textured GLB; cross section z=-0.74",
+  "points": [
+    [
+      -0.04666,
+      0.533
+    ],
+    [
+      -0.23325,
+      0.533
+    ],
+    [
+      -0.2339,
+      0.58593
+    ],
+    [
+      -0.28796,
+      0.58582
+    ],
+    [
+      -0.28824,
+      0.51212
+    ],
+    [
+      -0.56681,
+      0.51122
+    ],
+    [
+      -0.60759,
+      0.5249
+    ],
+    [
+      -0.60901,
+      0.34947
+    ],
+    [
+      -0.66386,
+      0.34411
+    ],
+    [
+      -0.71938,
+      0.31734
+    ],
+    [
+      -0.77502,
+      0.2759
+    ],
+    [
+      -0.84792,
+      0.14087
+    ],
+    [
+      -0.94165,
+      0.07629
+    ],
+    [
+      -0.73355,
+      0.08004
+    ],
+    [
+      -0.72591,
+      -0.07205
+    ],
+    [
+      -0.94124,
+      -0.07562
+    ],
+    [
+      -0.88415,
+      -0.16287
+    ],
+    [
+      -0.80768,
+      -0.21651
+    ],
+    [
+      -0.80746,
+      -0.29826
+    ],
+    [
+      -0.7797,
+      -0.34242
+    ],
+    [
+      -0.70661,
+      -0.39579
+    ],
+    [
+      -0.60888,
+      -0.39874
+    ],
+    [
+      -0.60661,
+      -0.49208
+    ],
+    [
+      -0.586,
+      -0.55649
+    ],
+    [
+      -0.27669,
+      -0.55654
+    ],
+    [
+      -0.22804,
+      -0.533
+    ],
+    [
+      -0.04767,
+      -0.533
+    ],
+    [
+      -0.04713,
+      -0.6336
+    ],
+    [
+      0.01194,
+      -0.6334
+    ],
+    [
+      0.01223,
+      -0.533
+    ],
+    [
+      0.26143,
+      -0.533
+    ],
+    [
+      0.26132,
+      -0.63797
+    ],
+    [
+      0.31743,
+      -0.63827
+    ],
+    [
+      0.31837,
+      -0.533
+    ],
+    [
+      0.58514,
+      -0.533
+    ],
+    [
+      0.58533,
+      -0.63759
+    ],
+    [
+      0.64109,
+      -0.63771
+    ],
+    [
+      0.643,
+      -0.533
+    ],
+    [
+      0.9471,
+      -0.533
+    ],
+    [
+      0.94687,
+      0.533
+    ],
+    [
+      0.6415,
+      0.533
+    ],
+    [
+      0.64145,
+      0.63844
+    ],
+    [
+      0.58581,
+      0.6386
+    ],
+    [
+      0.58488,
+      0.533
+    ],
+    [
+      0.31817,
+      0.533
+    ],
+    [
+      0.31766,
+      0.63941
+    ],
+    [
+      0.26144,
+      0.63924
+    ],
+    [
+      0.26095,
+      0.533
+    ],
+    [
+      0.01199,
+      0.533
+    ],
+    [
+      0.01175,
+      0.63404
+    ],
+    [
+      -0.04644,
+      0.63405
+    ]
+  ],
+  "bottom": -0.902,
+  "top": -0.47,
+  "wall_quads": 51,
+  "triangles": 102,
+  "texture_tiles": [
+    {
+      "name": "stone",
+      "width": 32,
+      "height": 32,
+      "bytes": 512
+    },
+    {
+      "name": "window",
+      "width": 32,
+      "height": 64,
+      "bytes": 1024
+    },
+    {
+      "name": "portal",
+      "width": 32,
+      "height": 64,
+      "bytes": 1024
+    }
+  ],
+  "packed_texture_and_palette_bytes": 2592,
+  "limitations": [
+    "Native game collision and scale not yet mapped",
+    "Geometry straightens shallow window recesses and simplifies doorway side edges",
+    "Portal is a flat source-derived appearance panel, not an open mesh hole",
+    "No measured hardware or emulator FPS result for this asset"
+  ],
+  "material_instances": {
+    "stone": 42,
+    "window": 8,
+    "portal": 1
+  },
+  "edge_materials": [
+    {
+      "edge": 0,
+      "material": "window",
+      "length": 0.18659
+    },
+    {
+      "edge": 1,
+      "material": "stone",
+      "length": 0.05293399096988618
+    },
+    {
+      "edge": 2,
+      "material": "stone",
+      "length": 0.05406011191257376
+    },
+    {
+      "edge": 3,
+      "material": "stone",
+      "length": 0.07370053188410514
+    },
+    {
+      "edge": 4,
+      "material": "stone",
+      "length": 0.27857145384981574
+    },
+    {
+      "edge": 5,
+      "material": "stone",
+      "length": 0.043013379313883195
+    },
+    {
+      "edge": 6,
+      "material": "stone",
+      "length": 0.17543574692747202
+    },
+    {
+      "edge": 7,
+      "material": "stone",
+      "length": 0.05511127017226145
+    },
+    {
+      "edge": 8,
+      "material": "stone",
+      "length": 0.061636866403151955
+    },
+    {
+      "edge": 9,
+      "material": "stone",
+      "length": 0.06937638791404468
+    },
+    {
+      "edge": 10,
+      "material": "stone",
+      "length": 0.15345198239188698
+    },
+    {
+      "edge": 11,
+      "material": "stone",
+      "length": 0.1138239399247803
+    },
+    {
+      "edge": 12,
+      "material": "stone",
+      "length": 0.20813378509987268
+    },
+    {
+      "edge": 13,
+      "material": "portal",
+      "length": 0.15228177074095245
+    },
+    {
+      "edge": 14,
+      "material": "stone",
+      "length": 0.21535959184582412
+    },
+    {
+      "edge": 15,
+      "material": "stone",
+      "length": 0.1042680708558473
+    },
+    {
+      "edge": 16,
+      "material": "stone",
+      "length": 0.09340722937760229
+    },
+    {
+      "edge": 17,
+      "material": "stone",
+      "length": 0.08175029602392889
+    },
+    {
+      "edge": 18,
+      "material": "stone",
+      "length": 0.05216055214431686
+    },
+    {
+      "edge": 19,
+      "material": "stone",
+      "length": 0.09050140882881325
+    },
+    {
+      "edge": 20,
+      "material": "stone",
+      "length": 0.09777451303893053
+    },
+    {
+      "edge": 21,
+      "material": "stone",
+      "length": 0.09336759876959462
+    },
+    {
+      "edge": 22,
+      "material": "stone",
+      "length": 0.06762706706637515
+    },
+    {
+      "edge": 23,
+      "material": "stone",
+      "length": 0.3093100040412531
+    },
+    {
+      "edge": 24,
+      "material": "stone",
+      "length": 0.05404585182971955
+    },
+    {
+      "edge": 25,
+      "material": "window",
+      "length": 0.18037
+    },
+    {
+      "edge": 26,
+      "material": "stone",
+      "length": 0.10060144929373535
+    },
+    {
+      "edge": 27,
+      "material": "stone",
+      "length": 0.05907033858037382
+    },
+    {
+      "edge": 28,
+      "material": "stone",
+      "length": 0.10040041882382755
+    },
+    {
+      "edge": 29,
+      "material": "window",
+      "length": 0.2492
+    },
+    {
+      "edge": 30,
+      "material": "stone",
+      "length": 0.10497005763549909
+    },
+    {
+      "edge": 31,
+      "material": "stone",
+      "length": 0.056110801990347625
+    },
+    {
+      "edge": 32,
+      "material": "stone",
+      "length": 0.10527419674355153
+    },
+    {
+      "edge": 33,
+      "material": "window",
+      "length": 0.26677
+    },
+    {
+      "edge": 34,
+      "material": "stone",
+      "length": 0.10459017257849798
+    },
+    {
+      "edge": 35,
+      "material": "stone",
+      "length": 0.05576012912467118
+    },
+    {
+      "edge": 36,
+      "material": "stone",
+      "length": 0.1047274185683959
+    },
+    {
+      "edge": 37,
+      "material": "window",
+      "length": 0.30410000000000004
+    },
+    {
+      "edge": 38,
+      "material": "stone",
+      "length": 1.0660000248123824
+    },
+    {
+      "edge": 39,
+      "material": "window",
+      "length": 0.30537000000000003
+    },
+    {
+      "edge": 40,
+      "material": "stone",
+      "length": 0.10544001185508277
+    },
+    {
+      "edge": 41,
+      "material": "stone",
+      "length": 0.05564023004984783
+    },
+    {
+      "edge": 42,
+      "material": "stone",
+      "length": 0.10560409509105213
+    },
+    {
+      "edge": 43,
+      "material": "window",
+      "length": 0.26670999999999995
+    },
+    {
+      "edge": 44,
+      "material": "stone",
+      "length": 0.10641122215255307
+    },
+    {
+      "edge": 45,
+      "material": "stone",
+      "length": 0.056220257025381866
+    },
+    {
+      "edge": 46,
+      "material": "stone",
+      "length": 0.1062411299826955
+    },
+    {
+      "edge": 47,
+      "material": "window",
+      "length": 0.24896000000000001
+    },
+    {
+      "edge": 48,
+      "material": "stone",
+      "length": 0.10104028503522743
+    },
+    {
+      "edge": 49,
+      "material": "stone",
+      "length": 0.058190000859254166
+    },
+    {
+      "edge": 50,
+      "material": "stone",
+      "length": 0.10105023948511946
+    }
+  ]
+}

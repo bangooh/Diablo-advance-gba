@@ -1,5 +1,7 @@
 # Diablo Advance R82
 
+For a complete build from your own MPQ, follow the [source build guide](../../BUILDING.md). This directory documents an older incremental step.
+
 This incremental update builds from the verified R81 image and a locally owned DIABDAT.MPQ. The source package contains neither input. Keep a backup of your save. Use a cold start for the new build because old emulator states can retain R81 image cache addresses.
 
 ## Build and verify

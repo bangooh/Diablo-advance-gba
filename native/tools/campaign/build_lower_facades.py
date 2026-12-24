@@ -5,6 +5,8 @@ Source art and review geometry are retained under source_assets/town_lower.
 """
 import json, math, struct, re, colorsys
 
+import sys
+
 def palette(root):
     p=root/'source_assets/town_lower'
     house=list(struct.unpack('<8H',(p/'palette-8.bgr555').read_bytes()))
@@ -62,6 +64,10 @@ def build(root,add,fast,townpal=None):
                                (9<=x<=22 and 30<=sy<=32) else cathedral_stone[y*32+x]
                                for y in range(80) for sy in [y*64//80] for x in range(32))
             packed=fast(expanded);materials.append((add(packed),len(packed),height,base))
+            if folder == p/'cathedral' and name == 'window' and '--reserve-window' in sys.argv:
+                # The replacement window occupied a fixed-size slot.
+                assert len(packed) <= 524
+                add(bytes(524-len(packed)))
     def face(mat,ax,az,bx,bz,h,u,nx,nz):
         # native cropped X/Z -> world X/Z, plus an outward unit normal.
         owners.append(owner)

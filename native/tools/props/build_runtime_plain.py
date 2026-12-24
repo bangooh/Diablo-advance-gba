@@ -17,7 +17,8 @@ stone=[trgb[i] for i in json.loads((masonry/'mapping.json').read_text())['palett
 stone=[tuple(min(255,c*1.15) for c in color) for color in stone]
 bits=(masonry/'stone-candidate.3bpp').read_bytes();tile=[((bits[i*3//8]|((bits[i*3//8+1] if i*3//8+1<len(bits) else 0)<<8))>>(i*3%8))&7 for i in range(1024)]
 water=json.loads((R/'source_assets/well/water-reference.json').read_text());blue=water['blue_rgb'];pattern=water['indices'];yellow=[(56,40,8),(88,64,16),(120,96,24),(152,128,40)]
-textures=[Image.open(P/(n+'.png')).convert('RGBA') for n in json.loads((P/'material-order.json').read_text())[:7]]
+# The well uses the rebuilt masonry tile and water pattern. Unused vegetation is never sampled.
+textures=[None if n in ('stone','foliage') else Image.open(P/(n+'.png')).convert('RGBA') for n in json.loads((P/'material-order.json').read_text())[:7]]
 textures += [Image.new('RGBA',(1,1),colors[i]+(255,)) for i in (6,0,3)]
 def nearest(c,p,start=0,end=None):return min(range(start,len(p) if end is None else end),key=lambda i:sum((c[k]-p[i][k])**2 for k in range(3)))
 def mesh(n,unit):
@@ -56,8 +57,10 @@ def bake(v,faces,elev,yaw,well,unit):
     if min(b0,b1,b2)<0:continue
     bs=(b0,b1,b2);d=sum(bs[k]*depth[face[k]] for k in range(3));at=yy*w+xx
     if d>=zb[at]:continue
-    u,t=[sum(bs[k]*uv[k][j] for k in range(3)) for j in (0,1)];rgba=tex.getpixel((min(tex.width-1,int((u%1)*tex.width)),min(tex.height-1,int(((1-t)%1)*tex.height))))
-    if rgba[3]<128:continue
+    u,t=[sum(bs[k]*uv[k][j] for k in range(3)) for j in (0,1)]
+    if not well:
+     rgba=tex.getpixel((min(tex.width-1,int((u%1)*tex.width)),min(tex.height-1,int(((1-t)%1)*tex.height))))
+     if rgba[3]<128:continue
     if well:
      if mat==8:
       wx,wy=[sum(bs[k]*v[face[k]][j] for k in range(3)) for j in (0,1)];ix=8+pattern[max(0,min(3,int((wy+unit)/(2*unit)*4)))][max(0,min(7,int((wx+unit)/(2*unit)*8)))]
