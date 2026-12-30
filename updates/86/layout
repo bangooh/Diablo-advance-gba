@@ -1,0 +1,8 @@
+SECTIONS {
+ .rooms 0x9a299d8 : { *(.rooms) *(.text*) *(.rodata*) }
+ .actors 0x9a2cc4c : { *(.actors) }
+ .art 0x9a2c1a8 : { *(.art) }
+ .more 0x9a2dec0 : { *(.more) }
+ .entry 0x9ff08ec : { *(.entry) *(.artdata) }
+ /DISCARD/ : { *(.ARM.exidx*) *(.comment*) }
+}

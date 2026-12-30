@@ -1,0 +1,6 @@
+set -e
+arm-none-eabi-gcc -mthumb -mcpu=arm7tdmi -mthumb-interwork -Os -ffreestanding -fno-builtin -nostdlib -Wl,-T,layout -o patch.elf rooms.c art.c g.s -lgcc
+arm-none-eabi-size -A patch.elf
+arm-none-eabi-nm patch.elf >nm
+for i in rooms actors art more entry;do arm-none-eabi-objcopy -j .$i -O binary patch.elf $i.bin;done
+python3 make.py

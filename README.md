@@ -8,7 +8,7 @@
 
 Walk through Tristram, turn the camera toward the cathedral and descend through 16 dungeon levels. The camera follows your hero from behind. Use the shoulder buttons to look around a corner or line up your next shot.
 
-This is **Diablo Advance 0.8.0 (R82)**. For the classic isometric view, see [Diablo GBA](https://github.com/bangooh/diablo-gba).
+This is **Diablo Advance 0.8.1 (R114)**. For the classic isometric view, see [Diablo GBA](https://github.com/bangooh/diablo-gba).
 
 ## Choose a hero
 
@@ -26,10 +26,10 @@ Play solo or explore together in link multiplayer. Each player controls their ow
 2. Run this command from the repository root with your own unmodified `DIABDAT.MPQ` and a new output directory.
 
    ```sh
-   python -B -u recovery/from_mpq.py /path/to/DIABDAT.MPQ ../r82-output --r82
+   bash build-0.8.1.sh /path/to/DIABDAT.MPQ ../advance-081
    ```
 
-3. Open `Diablo-Advance-R82.gba` in mGBA or use a compatible flash cartridge. Select **FLASH 128K** on EZ-FLASH Omega DE. Back up saves, cold boot and keep saves separate from the isometric port.
+3. Open `Diablo-Advance-0.8.1.gba` in mGBA or use a compatible flash cartridge. Select **FLASH 128K** on EZ-FLASH Omega DE. Back up saves, cold boot and keep saves separate from the isometric port.
 
 ## Controls
 
@@ -44,17 +44,20 @@ Play solo or explore together in link multiplayer. Each player controls their ow
 
 Attacks prioritize the enemy straight ahead, then enemies at 45° and 90° to either side. Auto Potion starts at 30% for both life and mana.
 
-## What's new in 0.8.0
+## Diablo Advance 0.8.1 • R114
 
-- Other players scale with distance in town and in combat.
-- The Skeleton King uses a corrected palette. His guards keep the same size as ordinary dungeon skeletons. The tomb loader prepares the king’s first animation frames on entry.
-- Hit reactions use class and equipment poses in place of a brown flash.
+Two players can now use a Game Link Cable or GBA Wireless Adapters. A friend can join a game in progress or reconnect while the host continues playing. Start both systems from a cold boot with 0.8.1 and keep separate save files. Back up your saves before updating.
 
-## Source and testing
+- Improved remote movement and combat updates. A directional flash shows when the other player casts a spell. Some projectile paths, persistent effects and hits are still shown only on the casting system.
+- Updated dungeon theme rooms and shrine placement. Added shrine effects, burning cross damage, trap behavior and exploding barrel chains.
+- Restored player damage from monster attacks. Fixed spell input after casting, multi-target damage synchronization and the missing townsman’s status text.
+- Reduced HUD transfers and optimized dungeon rendering and multiplayer processing.
 
-The [source build](BUILDING.md) creates the full 32 MiB R82 image using this repository and your own MPQ. No existing ROM is required. The repository excludes ROM and MPQ files.
+### Build and testing
 
-The Archive 1.0 build on Apple Silicon matched R82 byte for byte. GOG 1.09 is recognized by its digest. A full GOG build, Windows compilation and physical link-cable testing remain unverified.
+[Build from source](BUILDING.md) using your own DIABDAT.MPQ. Generated ROMs and game archives are excluded. The release was rebuilt from the verified R82 intermediate and the Archive 1.0 MPQ. Link tests used mGBA with simulated peripherals. Physical link hardware and a full GOG build remain unverified.
+
+ROM SHA-256 `3b035556d69c359f324d5b7e14316ccc5cb7280276bbddfe9a41e80684589b6c`
 
 The multiplayer trailer sequence uses two emulator sessions with scripted synchronization.
 

@@ -1,0 +1,2 @@
+dequeue = 0x09a2d318 + 1;
+next = 0x09a2d2ac + 1;

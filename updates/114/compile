@@ -1,0 +1,8 @@
+set -e
+arm-none-eabi-gcc -mcpu=arm7tdmi -mthumb -Os -ffreestanding -fno-builtin -fno-strict-aliasing -ffunction-sections -c combat.c
+arm-none-eabi-nm -S combat.o
+arm-none-eabi-as -mcpu=arm7tdmi escape.s -o escape.o
+arm-none-eabi-gcc -mcpu=arm7tdmi -mthumb -nostdlib -Wl,-T,layout combat.o escape.o -o r.elf
+arm-none-eabi-size -A r.elf
+arm-none-eabi-nm r.elf >sym
+for i in sync start queue hit escape;do arm-none-eabi-objcopy -j .$i -O binary r.elf $i.bin;done

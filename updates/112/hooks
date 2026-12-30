@@ -1,0 +1,26 @@
+for a,n in zip([0x20bec,0x20e18,0x20e44,0x20e58,0x20e5c,0x20e60,0x20f34,0x20f3c,0x21038],"scene floorA floorB floorC floorD floorE hudA hudB endRender".split()):
+ assert d[a+3]==0xeb
+ struct.pack_into('<I',d,a,0xeb000000|((s[n]-0x8000000-a-8)//4&0xffffff))
+assert d[0x5ec78:0x5ec80].hex()=='06000ec800683469'
+struct.pack_into('<III',d,0x5ec78,0x46c04778,0xe51ff004,s['quad'])
+# Move the inner loop to the former single-point slot. Keep the legacy single-point function self-contained.
+q=s['quad']-0x8000000
+v=s['vertex']-0x8000000
+a=0x2cd4
+assert d[a:a+4]==bytes.fromhex('70402de9') and v-q==64
+# The first 64 bytes preload the camera and sine/cosine. Jump after setting count.
+# Keep the last 20 bytes of literals for the PC-relative camera loads.
+assert d[v-4:v]==bytes.fromhex('0450a0e3')
+old=d[a:a+240]
+d[a:a+192]=d[v:v+192]
+# Use the old ROM loop space and the reserved tail for the single-point routine.
+target=v+8
+d[q+312:q+332]=d[q+236:q+256]
+for i in (12,20,28,56):
+ assert d[q+i+3]==0xe5
+ struct.pack_into('<I',d,q+i,struct.unpack_from('<I',d,q+i)[0]+76)
+d[target:target+240]=old
+for off in [0x6efb0,0x6efd0]:
+ assert struct.unpack_from('<I',d,off)[0]==0x3001a6c
+ struct.pack_into('<I',d,off,target+0x8000000)
+struct.pack_into('<II',d,v,0xe51ff004,0x3001a6c)

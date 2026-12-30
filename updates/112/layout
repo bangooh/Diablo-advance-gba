@@ -1,0 +1,6 @@
+SECTIONS {
+.extra 0x823b040 : {  gate.o(.async) extra.o(.text* .rodata*) radio.o(.text.setup98) }
+.work 0x823bbac : { *(.text*) *(.rodata*) *(.data*) }
+.bss 0x203fbc0 (NOLOAD) : { begin = .; *(.bss*) finish = .; }
+ /DISCARD/ : { *(.ARM.exidx*) *(.comment*) }
+}

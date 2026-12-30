@@ -1,0 +1,8 @@
+SECTIONS {
+ .sync 0x845c000 : { *(.text.sendMob .text.recvMob) }
+ .start 0x9a2dd7c : { *(.text.restart) }
+ .queue 0x9a2d2ac : { *(.text.next .text.dequeue) }
+ .hit 0x9a2cf4c : { *(.text.submit) }
+ .escape 0x9a2c350 : { *(.escape) }
+ /DISCARD/ : { *(.ARM.exidx*) *(.comment*) }
+}

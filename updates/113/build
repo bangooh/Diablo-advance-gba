@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+unset PYTHONOPTIMIZE
+bash compile
+python3 patch.py "$1"
+echo 'a9a386c86ff593e76691534ee1e0519b1365acca85750a79e2f898f29520d41f  game.gba'|sha256sum -c -

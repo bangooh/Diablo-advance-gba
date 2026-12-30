@@ -1,0 +1,1 @@
+SECTIONS { .core 0x09a2a614 : { *(.choose) *(.text*) } .gates 0x09a2d7a8 : { *(.gateway) *(.extras) *(.rodata*) } /DISCARD/ : { *(.ARM.exidx*) *(.comment*) } }

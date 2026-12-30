@@ -1,0 +1,6 @@
+set -eu
+arm-none-eabi-gcc -mthumb -mcpu=arm7tdmi -mthumb-interwork -Os -ffreestanding -fno-builtin -nostdlib -Wl,-T,layout -o patch.elf engine.c gates.s link.s -lgcc
+arm-none-eabi-nm patch.elf >nm
+arm-none-eabi-objcopy -j .work -O binary patch.elf work.bin
+arm-none-eabi-objcopy -j .link -O binary patch.elf link.bin
+python3 make.py

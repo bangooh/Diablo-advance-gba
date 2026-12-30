@@ -1,0 +1,5 @@
+SECTIONS {
+ .work 0x8238d30 : { *(.text*) *(.cross) *(.gold) *(.more) *(.rodata*) }
+ .link 0x9a2c2c0 : { *(.link) }
+ /DISCARD/ : { *(.ARM.exidx*) *(.comment*) }
+}

@@ -1,0 +1,8 @@
+SECTIONS {
+ .main 0x819cf28 : { *(.text*) *(.rodata*) }
+ .cross 0x9a2ce40 : { *(.cross) }
+ .link 0x9a2c2c0 : { *(.link) }
+ .gold 0x9a2df00 : { *(.gold) }
+ .more 0x9a29f40 : { *(.more) }
+ /DISCARD/ : { *(.ARM.exidx*) *(.comment*) }
+}

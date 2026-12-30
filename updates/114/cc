@@ -1,0 +1,11 @@
+set -e
+arm-none-eabi-as -mcpu=arm7tdmi gate.s -o gate.o
+arm-none-eabi-g++ -std=c++17 -Os -mthumb -mcpu=arm7tdmi -fno-exceptions -fno-rtti -fno-unwind-tables -fno-threadsafe-statics -ffreestanding -ffunction-sections -c radio.cpp -o radio.o
+arm-none-eabi-g++ -Os -mthumb -mcpu=arm7tdmi -fno-exceptions -ffreestanding -c extra.cpp -o extra.o
+arm-none-eabi-gcc -Os -mthumb -mcpu=arm7tdmi -ffreestanding -fno-strict-aliasing -c fast.c fx.c
+arm-none-eabi-gcc -mcpu=arm7tdmi -mthumb -nostdlib -Wl,-T,radio.ld,--gc-sections -Wl,-u,setupGate -o patch.elf gate.o extra.o radio.o fast.o fx.o -Wl,-T,addresses -Wl,-u,sprite99,-u,scene,-u,quad,-u,flare
+arm-none-eabi-nm patch.elf >nm
+arm-none-eabi-size patch.elf
+arm-none-eabi-objcopy -j .work -O binary patch.elf patch.bin
+arm-none-eabi-objcopy -j .extra -O binary patch.elf extra.bin
+arm-none-eabi-objcopy -j .pump -O binary patch.elf pump.bin

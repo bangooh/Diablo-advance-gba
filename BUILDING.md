@@ -1,4 +1,21 @@
-# Build Diablo Advance 0.8.0 (R82)
+# Build Diablo Advance 0.8.1 (R114)
+
+Install the R82 dependencies below and GNU coreutils (on macOS put its gnubin directory first on PATH). Use the 15.3 toolchain on PATH and set ARM14_BIN to the 14.2 bin directory, including arm-none-eabi-g++. Install the extra asset tools in the same Python environment.
+
+```sh
+python3 -m pip install mpyq==0.2.5 dclimplode==0.0.1.0
+bash build-0.8.1.sh /path/to/DIABDAT.MPQ ../advance-081
+```
+
+Use a new output directory outside this checkout. The script first builds R82 from your own MPQ. If you already have the verified R82 intermediate, append `--verified-base /path/to/Diablo-Advance-R82.gba` to skip that stage. Keep all output private, including the work directory with links to your inputs.
+
+The verified-base path was tested on Linux with Archive 1.0 and Arm GCC 14.2.1. The original R82 source stage was verified separately on Apple Silicon. The complete single-command build across both stages has not been verified. If the audio checksum differs on Linux, check the R82 environment below. Keep all checksum checks enabled.
+
+Expected output **Diablo-Advance-0.8.1.gba**, 33,554,432 bytes, SHA-256 `3b035556d69c359f324d5b7e14316ccc5cb7280276bbddfe9a41e80684589b6c`.
+
+---
+
+# Intermediate build for 0.8.0 (R82)
 
 The only game file you supply is an unmodified `DIABDAT.MPQ` from your own installation. The build compiles the engine, converts assets locally and applies the historical source revisions in a temporary directory. It accepts no base ROM. Keep your archive, build directory and saves outside the checkout.
 

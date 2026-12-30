@@ -1,0 +1,6 @@
+set -eu
+arm-none-eabi-gcc -mthumb -mcpu=arm7tdmi -mthumb-interwork -Os -ffreestanding -fno-builtin -nostdlib -Wl,-T,ld -o patch.elf theme.c hooks.s -lgcc
+arm-none-eabi-size -A patch.elf
+for i in core gates; do arm-none-eabi-objcopy -j .$i -O binary patch.elf $i.bin; done
+arm-none-eabi-nm patch.elf >symbols
+python3 build.py "${1:-../R83-P1235.gba}"
